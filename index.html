@@ -93,13 +93,16 @@ section{padding-block:34px 6px}
 .anyshop{margin:auto 0 0;color:var(--muted);font-size:14px}
 .want{color:var(--sun-deep);font-weight:700}
 .pnote{margin:0;color:var(--muted);font-size:14px}
+.pnote span{display:block}
+.pnote span+span{margin-top:2px}
+.pnote b{color:var(--ink);font-weight:700}
 .shops{margin-top:auto}
 .label{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .shops div{display:flex;flex-wrap:wrap;gap:6px}
 .shops a{font-size:14px;text-decoration:none;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--sky-deep);background:var(--cream)}
 .shops a:hover{border-color:var(--sky)}
-.shops .rows{flex-direction:column;flex-wrap:nowrap}
-.shops a.shop-row{display:block;padding:10px 12px;font-size:15px}
+.shops .rows{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.shops a.shop-row{display:flex;align-items:center;min-height:44px;padding:7px 10px;font-size:14px;line-height:1.25;min-width:0}
 .shops .rows + .more{margin-top:6px}
 
 /* WhatsApp buttons */
@@ -114,8 +117,13 @@ body.selecting .pick{display:flex}
 body.selecting main .ask{display:none}
 
 /* Taken */
-.is-taken{opacity:.62}
+/* The photo turns grey under a pale wash and the text fades, but the stamp stays crisp */
 .is-taken .pic img{filter:grayscale(1)}
+.is-taken .pic::after{content:"";position:absolute;inset:0;background:rgba(253,251,243,.6);z-index:1}
+.is-taken .body{opacity:.55}
+.is-taken .gone{display:none}
+.pic .stamp{position:absolute;z-index:2;left:50%;top:50%;width:87%;max-width:340px;transform:translate(-50%,-50%) rotate(-9deg);pointer-events:none}
+.pic .stamp svg{display:block;width:100%;height:auto;opacity:1;margin:0;overflow:visible}
 .gone{display:inline-block;background:var(--gone);color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
 .is-taken .ask,.is-taken .pick,.is-taken .shops{display:none!important}
 
@@ -229,7 +237,6 @@ footer{position:relative;padding-block:40px 0!important;overflow:hidden}
 /* Scroll reveal: only applied once the script is running, so nothing stays hidden without it */
 .rv{opacity:0;transform:translateY(28px) scale(.985)}
 .rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0ms)}
-.is-taken.rv.in{opacity:.62}
 .card{transition:box-shadow .25s ease}
 @media (hover:hover){.card.in:hover{box-shadow:0 14px 30px rgba(61,109,145,.18)}}
 .card,.note,.group{background:var(--paper)}
@@ -309,6 +316,15 @@ body.in-dawn .foreground{opacity:0}
 @keyframes passGlide{0%{transform:translate(-80px,30px) rotate(-8deg)}11%{transform:translate(32vw,-10px) rotate(8deg)}22%{transform:translate(66vw,36px) rotate(-10deg)}33%,100%{transform:translate(calc(100vw + 90px),0) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.foreground{display:none}}
 
+/* ===== Tap to pop: the things flying over the cards can be tapped away, and come back on their next pass ===== */
+.pop{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pop::before{content:"";position:absolute;inset:-12px;border-radius:50%}         /* invisible, generous tap area */
+.f-birds .pop{height:14px}                                                         /* each bird is its own target */
+.f-birds .pop::before{inset:-16px -11px}
+.pop.popped,body.in-dawn .pop{pointer-events:none}
+.pop-bit{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:6;will-change:transform,opacity}
+.pop-ring{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #F7BE4F;pointer-events:none;z-index:6;will-change:transform,opacity}
+
 </style>
 </head>
 <body>
@@ -336,12 +352,12 @@ body.in-dawn .foreground{opacity:0}
     <path d="M30 2c-9 12-9 48-4 64h8c5-16 5-52-4-64z" fill="#F7BE4F"/>
     <path d="M24 66l1.5 7M36 66l-1.5 7" stroke="#8E6A3A" stroke-width="1.2"/><rect x="24" y="73" width="12" height="9" rx="2" fill="#B98A4A"/>
   </symbol>
-  <symbol id="plane" viewBox="-74 0 156 36">
+  <symbol id="plane" viewBox="0 0 156 36"><g transform="translate(74 0)">
     <path d="M-70 20H0" stroke="#fff" stroke-width="3.4" stroke-dasharray="7 8" stroke-linecap="round" opacity=".9"/>
     <path d="M10 13L3 2h9l10 10z" fill="#6C9CCB"/>
     <path d="M6 20c0-5 6-8 14-8h36c11 0 22 4 22 8s-11 8-22 8H20C12 28 6 25 6 20z" fill="#fff" stroke="#9DBBD6" stroke-width="2"/>
     <path d="M36 21l-11 13h10l15-13z" fill="#F7BE4F"/>
-    <g fill="#6C9CCB"><circle cx="38" cy="17" r="2.2"/><circle cx="46" cy="17" r="2.2"/><circle cx="54" cy="17" r="2.2"/><path d="M62 15h7c3 0 5 2 6 4H62z"/></g>
+    <g fill="#6C9CCB"><circle cx="38" cy="17" r="2.2"/><circle cx="46" cy="17" r="2.2"/><circle cx="54" cy="17" r="2.2"/><path d="M62 15h7c3 0 5 2 6 4H62z"/></g></g>
   </symbol>
   <symbol id="paper" viewBox="0 0 40 30"><path d="M2 14L38 2 24 28 18 18z" fill="#fff" stroke="#9DBBD6" stroke-width="1.6" stroke-linejoin="round"/><path d="M38 2L18 18v8" fill="none" stroke="#9DBBD6" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="kite" viewBox="0 0 44 96">
@@ -380,8 +396,8 @@ body.in-dawn .foreground{opacity:0}
   <div class="bg flock" data-y="0.6" data-speed="0.26"><div class="vee " style="animation-duration:27s;animation-delay:-11s"><span class="bird" style="left:26px;top:0px;width:26px;--fd:0.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div></div>
   <div class="bg flock" data-y="0.82" data-speed="0.17"><div class="vee rev" style="animation-duration:34s;animation-delay:-25s"><span class="bird" style="left:26px;top:0px;width:26px;--fd:0.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:0px;top:15px;width:20px;--fd:0.47s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:54px;top:16px;width:20px;--fd:0.52s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div></div>
   <div class="bg flock" data-y="0.94" data-speed="0.3"><div class="vee rev" style="animation-duration:24s;animation-delay:-7s"><span class="bird" style="left:26px;top:0px;width:26px;--fd:0.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div></div>
-  <div class="bg plane" data-y="0.2" data-speed="0.09"><div class="jet " style="animation-duration:46s;animation-delay:-6s"><svg viewBox="-74 0 156 36"><use href="#plane"/></svg></div></div>
-  <div class="bg plane" data-y="0.68" data-speed="0.15"><div class="jet rev" style="animation-duration:58s;animation-delay:-30s"><svg viewBox="-74 0 156 36"><use href="#plane"/></svg></div></div>
+  <div class="bg plane" data-y="0.2" data-speed="0.09"><div class="jet " style="animation-duration:46s;animation-delay:-6s"><svg viewBox="0 0 156 36"><use href="#plane"/></svg></div></div>
+  <div class="bg plane" data-y="0.68" data-speed="0.15"><div class="jet rev" style="animation-duration:58s;animation-delay:-30s"><svg viewBox="0 0 156 36"><use href="#plane"/></svg></div></div>
   <div class="bg plane" data-y=".44" data-speed=".34"><div class="jet paper" style="animation-duration:31s;animation-delay:-14s"><svg viewBox="0 0 40 30"><use href="#paper"/></svg></div></div>
   <div class="bg spark" data-y="0.32" data-speed="0.1" style="left:51%"></div>
   <div class="bg spark" data-y="0.65" data-speed="0.1" style="left:69%"></div>
@@ -398,7 +414,7 @@ body.in-dawn .foreground{opacity:0}
 <div class="foreground" aria-hidden="true">
   <div class="fg f-birds"><span class="bird" style="left:26px;top:0;width:26px;--fd:.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:0;top:16px;width:20px;--fd:.47s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:56px;top:18px;width:20px;--fd:.5s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div>
   <div class="fg f-balloon"><svg viewBox="0 0 60 90"><use href="#balloon"/></svg></div>
-  <div class="fg f-plane"><svg viewBox="-74 0 156 36"><use href="#plane"/></svg></div>
+  <div class="fg f-plane"><svg viewBox="0 0 156 36"><use href="#plane"/></svg></div>
   <div class="fg f-paper"><svg viewBox="0 0 40 30"><use href="#paper"/></svg></div>
 </div>
 
@@ -537,7 +553,26 @@ body.in-dawn .foreground{opacity:0}
     if (s.indexOf("images/") === 0) { img.setAttribute("src", s.slice(7)); } else { img.remove(); }
   };
 
-  // Named shops show as full-width rows in the order listed; "Search ..." links show as small buttons below
+  // The TAKEN rubber stamp shown over the photo of an item marked  taken: true  in items.js
+  var INK = "#B4552D";
+  var STAMP = '<div class="stamp" role="img" aria-label="Taken"><svg viewBox="0 0 340 150" fill="none" stroke="' + INK + '">' +
+    '<g filter="url(#stamp-ink)"><rect x="5" y="5" width="330" height="140" rx="6" stroke-width="5"/><rect x="15" y="15" width="310" height="120" rx="2" stroke-width="1.6"/>' +
+    '<text x="176" y="98" text-anchor="middle" font-family="Antic Didone, Georgia, serif" font-size="66" letter-spacing="13" fill="' + INK + '" stroke-width="1.3">TAKEN</text></g></svg></div>';
+  // Worn-ink texture, defined once and shared by every stamp
+  document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stamp-ink" x="-5%" y="-5%" width="110%" height="110%">' +
+    '<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.75" result="m"/>' +
+    '<feComposite in="SourceGraphic" in2="m" operator="in" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="s" in2="w" scale="2.4"/></filter></defs></svg>');
+
+  // A note can have several lines (written with \n in items.js). "1st choice:" style labels are shown in bold.
+  function noteHtml(note) {
+    if (!note) return "";
+    return '<p class="pnote">' + String(note).split("\n").map(function (line) {
+      var m = /^([^:]{1,14}:)(.*)$/.exec(line);
+      return "<span>" + (m ? "<b>" + esc(m[1]) + "</b>" + esc(m[2]) : esc(line)) + "</span>";
+    }).join("") + "</p>";
+  }
+
+  // Named shops show as half-width buttons in the order listed; "Search ..." links show as small buttons below
   function shopsHtml(shops) {
     function link(s, cls) { return '<a' + (cls ? ' class="' + cls + '"' : "") + ' target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.name) + "</a>"; }
     var isSearch = function (s) { return s.small === true || (s.big !== true && /^search\b/i.test(s.name)); };
@@ -570,7 +605,7 @@ body.in-dawn .foreground{opacity:0}
     var love = c.type === "love";
     var src = (window.REGISTRY_IMG && window.REGISTRY_IMG[c.id]) || ("images/" + c.id + ".jpg");
     return '<article class="card' + (c.taken ? " is-taken" : "") + '" data-band="' + c.band + '" data-type="' + c.type + '">' +
-      '<div class="pic">' + GIFT + "<span>" + esc(love ? "Your choice" : c.kind) + '</span><img src="' + esc(src) + '" alt="' + esc(c.name) + '" onload="this.parentNode.classList.add(&quot;has-photo&quot;)" onerror="regPicFail(this)"></div>' +
+      '<div class="pic">' + GIFT + "<span>" + esc(love ? "Your choice" : c.kind) + '</span><img src="' + esc(src) + '" alt="' + esc(c.name) + '" onload="this.parentNode.classList.add(&quot;has-photo&quot;)" onerror="regPicFail(this)">' + (c.taken ? STAMP : "") + "</div>" +
       '<div class="body"><p class="kind">' + esc(c.kind) + "</p><h3>" + esc(c.name) + "</h3>" +
       '<div class="tags">' +
         (c.taken ? '<span class="gone">' + (love ? "We have enough now" : "Already gifted") + "</span>" : "") +
@@ -579,7 +614,7 @@ body.in-dawn .foreground{opacity:0}
         '<span class="tag-pill">' + bandLabel(c.band) + "</span>" +
         (c.together && !c.taken ? '<span class="tag-pill group-ok">Good for a group gift</span>' : "") +
       "</div>" +
-      (c.note ? '<p class="pnote">' + esc(c.note) + "</p>" : "") +
+      noteHtml(c.note) +
       (c.want ? '<p class="pnote want">We\'d love ' + esc(c.want) + "</p>" : "") +
       (love
         ? '<ul class="rules">' + c.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + '</ul><p class="anyshop">Any brand, from any shop you like.</p>'
@@ -785,6 +820,64 @@ body.in-dawn .foreground{opacity:0}
       node.classList.add("rv"); node.style.setProperty("--rd", (i % 3) * 90 + "ms"); io.observe(node);
     });
   }
+})();
+
+/* Tap to pop: a flying thing bursts when tapped and returns on its next pass */
+(function () {
+  "use strict";
+  // Each balloon, plane and paper plane is one target; in the flock, every bird is its own target
+  var things = [].slice.call(document.querySelectorAll(".foreground .fg:not(.f-birds), .foreground .f-birds .bird"));
+  if (!things.length || !Element.prototype.animate) return;
+  var COLOURS = ["#F7BE4F", "#6C9CCB", "#FFFFFF", "#F08A4B", "#F4B03A"];
+
+  function burst(x, y) {
+    var ring = document.createElement("i"); ring.className = "pop-ring";
+    ring.style.transform = "translate(" + x + "px," + y + "px)";
+    document.body.appendChild(ring);
+    ring.animate([{ transform: "translate(" + x + "px," + y + "px) scale(.3)", opacity: 0.9 },
+                  { transform: "translate(" + x + "px," + y + "px) scale(1.7)", opacity: 0 }],
+                 { duration: 380, easing: "ease-out" }).onfinish = function () { ring.remove(); };
+    for (var i = 0; i < 9; i++) {
+      (function (i) {
+        var bit = document.createElement("i"), a = (Math.PI * 2 * i) / 9 + Math.random() * 0.5, d = 34 + Math.random() * 34;
+        bit.className = "pop-bit"; bit.style.background = COLOURS[i % COLOURS.length];
+        document.body.appendChild(bit);
+        bit.animate([{ transform: "translate(" + x + "px," + y + "px) scale(1)", opacity: 1 },
+                     { transform: "translate(" + (x + Math.cos(a) * d) + "px," + (y + Math.sin(a) * d + 14) + "px) scale(.2)", opacity: 0 }],
+                    { duration: 480 + Math.random() * 220, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = function () { bit.remove(); };
+      })(i);
+    }
+  }
+
+  function pop(el, x, y) {
+    if (el._hidden) return;
+    burst(x, y);
+    // "scale" and "opacity" run alongside the flight animation without disturbing it
+    el._hidden = el.animate([{ scale: 1, opacity: 1 }, { scale: 1.6, opacity: 0 }], { duration: 240, easing: "ease-out", fill: "forwards" });
+    el.classList.add("popped");
+  }
+
+  things.forEach(function (el) {
+    var lap = el.closest(".fg");                           // the element whose flight animation marks a new pass
+    el.classList.add("pop");
+    el.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();             // the tap pops this; it does not also press what's underneath
+      var target = el;
+      if (lap !== el) {                                    // birds fly close together: pop the one nearest the finger
+        var best = Infinity;
+        [].forEach.call(lap.querySelectorAll(".pop:not(.popped)"), function (b) {
+          var r = b.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY);
+          if (d < best) { best = d; target = b; }
+        });
+      }
+      pop(target, e.clientX, e.clientY);
+    });
+    // The flight animation starting its next lap is the cue to come back
+    lap.addEventListener("animationiteration", function (e) {
+      if (e.target !== lap || !el._hidden) return;
+      el._hidden.cancel(); el._hidden = null; el.classList.remove("popped");
+    });
+  });
 })();
 
 </script>

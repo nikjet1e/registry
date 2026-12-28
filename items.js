@@ -4,6 +4,8 @@
    • To mark something as bought: change  taken: false  to  taken: true
    • To tag a favourite:          change  mostWanted: false  to  true
    • To show how many you'd like: fill in  want: "about 6"
+   • To put a note on several lines: write \\n where each new line starts,
+                                  for example  note: "1st choice: Oat\\n2nd choice: Almond"
    • To change a shop link:       edit the url inside shops: [...]
                                   Shops show in the order listed. A name starting
                                   with "Search" shows as a small button underneath.
@@ -23,7 +25,7 @@ window.REGISTRY = {
     // Example: "60123456789". Leave "" and WhatsApp will ask the guest to pick a contact.
     whatsapp: {
       Nikhil: "60123907654",
-      Mathu: ""
+      Mathu: "60126782845"
     },
 
     // The "Good for a group gift" tag shows on products priced at or above this (RM).
@@ -69,8 +71,8 @@ window.REGISTRY = {
   products: [
     {
       id: "crib", kind: "Bedside crib", name: "Chicco Next2Me Forever (Oat)",
-      approx: 1699, mostWanted: false, taken: false,
-      note: "1st choice: Oat (pictured). 2nd choice: Almond. 3rd choice: Moon Grey.",
+      approx: 1699, mostWanted: false, taken: true,
+      note: "1st choice: Oat (pictured)\n2nd choice: Almond\n3rd choice: Moon Grey",
       shops: [
         // Listed cheapest first, by the prices seen on 28 Dec 2026 (prices are not shown on the site).
         { name: "Babydash",           url: "https://www.babydash.com.my/catalogsearch/result/?q=Chicco%3A+Next2Me+Forever" },   // RM1,699
@@ -97,7 +99,7 @@ window.REGISTRY = {
     {
       id: "highchair", kind: "High chair", name: "Abiie Beyond Junior Y High Chair (Misty Grey + Dove Grey)",
       approx: 999, mostWanted: false, taken: false,
-      note: "Colour: Misty Grey frame with Dove Grey cushion (pictured).",
+      note: "Colour: Misty Grey frame with Dove Grey cushion (pictured)",
       shops: [
         // Listed cheapest first, by the prices seen on 28 Dec 2026 for this chair in another colour.
         { name: "Babydash",       url: "https://www.babydash.com.my/brand/abiie.html" },                          // RM999 (Natural Olive)
@@ -109,7 +111,7 @@ window.REGISTRY = {
     {
       id: "playmat", kind: "Play mat", name: "MyLo LUXE Foldable Play Mat (Grey / Beige)",
       approx: 540, mostWanted: false, taken: false,
-      note: "200 x 140 cm size. Hard to find in stock, so try the two searches first.",
+      note: "Size: 200 x 140 cm\nHard to find in stock, so try the two searches first.",
       shops: [
         { name: "Search Shopee", big: true,   url: "https://shopee.com.my/search?keyword=MyLo%20LUXE%20foldable%20play%20mat%20200x140" },
         { name: "Search Lazada", big: true,   url: "https://www.lazada.com.my/catalog/?q=MyLo%20LUXE%20foldable%20play%20mat%20200x140" },
@@ -132,7 +134,7 @@ window.REGISTRY = {
     {
       id: "pail", kind: "Diaper pail", name: "Ubbi Steel Diaper Pail (Taupe)",
       approx: 350, mostWanted: false, taken: false,
-      note: "1st choice: Taupe (pictured). 2nd choice: Matte Taupe. 3rd choice: Matte White.",
+      note: "1st choice: Taupe (pictured)\n2nd choice: Matte Taupe\n3rd choice: Matte White",
       shops: [
         // Listed cheapest first, by the prices seen on 28 Dec 2026 (prices are not shown on the site).
         { name: "Baby Central on Shopee", url: "https://shopee.com.my/Ubbi-Diaper-Pail-Made-of-steel-to-achieve-maximum-odor-control-Holds-up-to-55-diapers-No-special-bags-needed-i.413985465.13081486473" }, // RM350.12 after voucher; Matte Taupe, Matte White, Matte Black in stock
@@ -145,7 +147,7 @@ window.REGISTRY = {
     {
       id: "pillow", kind: "Nursing pillow", name: "My Brest Friend Nursing Pillow (Original, Horizon)",
       approx: 239, mostWanted: false, taken: false,
-      note: "1st choice: Horizon (blue, pictured). 2nd choice: Flowing Fans (grey). Often sold out, so try the two searches first.",
+      note: "1st choice: Horizon (blue, pictured)\n2nd choice: Flowing Fans (grey)\nOften sold out, so try the two searches first.",
       shops: [
         { name: "Search Shopee", big: true,   url: "https://shopee.com.my/search?keyword=My%20Brest%20Friend%20nursing%20pillow%20original" },
         { name: "Search Lazada", big: true,   url: "https://www.lazada.com.my/catalog/?q=My%20Brest%20Friend%20nursing%20pillow%20original" },
@@ -169,7 +171,7 @@ window.REGISTRY = {
     {
       id: "changingmat", kind: "Changing mat", name: "Mamas & Papas Changing Mat Essential (Jungle Alphabet)",
       approx: 109, mostWanted: false, taken: false,
-      note: "1st choice: Jungle Alphabet (pictured). 2nd choice: Safari Adventure. 3rd choice: Seal Friends.",
+      note: "1st choice: Jungle Alphabet (pictured)\n2nd choice: Safari Adventure\n3rd choice: Seal Friends",
       shops: [
         { name: "Mothercare",    url: "https://www.mothercare.com.my/products/mamas-papas-changing-mat-essential" },   // RM109 on 28 Dec; three prints sold out, Safari Adventure and one other in stock
         { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=Mamas%20%26%20Papas%20changing%20mat" },   // a Bunny print was RM273.79 from mamaspapas48.my, not one of our prints
@@ -179,7 +181,7 @@ window.REGISTRY = {
     {
       id: "tub", kind: "Bath tub", name: "CUDDLEB NeoSafe Foldable Bath Tub with Stand (Oat)",
       approx: 67, mostWanted: false, taken: false,
-      note: "Colour: Oat. On Shopee, choose the variation “OATTM StabilityStand”.",
+      note: "Colour: Oat\nOn Shopee, choose the variation “OATTM StabilityStand”",
       shops: [
         { name: "CUDDLEB on Shopee", url: "https://my.shp.ee/3psSLJzh" },   // the listing Mathu picked
         { name: "Search Lazada",     url: "https://www.lazada.com.my/catalog/?q=CUDDLEB%20NeoSafe%20baby%20bath%20tub" }
