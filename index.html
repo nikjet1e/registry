@@ -135,41 +135,310 @@ body.has-tray{padding-bottom:150px}
 footer{text-align:center;padding-block:40px 48px;color:var(--muted)}
 footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
 @media (prefers-reduced-motion:no-preference){.card,.chip-btn,.wa{transition:background-color .15s,border-color .15s,opacity .15s}}
+
+/* ================= Sunrise sample: sky scene, parallax and motion =================
+   Everything that changes while scrolling is a transform or an opacity set straight on the element,
+   so the browser can move it without repainting. Colour changes are cross-fades between stacked layers. */
+.backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(60vmax 60vmax at 100% 8%,rgba(255,226,160,.55),transparent 62%),#E4F0FA}
+.backdrop .bg{position:absolute;top:0;will-change:transform;transform:translate3d(0,-300px,0)}
+.backdrop .bg>svg{display:block;width:100%}
+.backdrop .cloudy>svg{fill:#fff;opacity:.95;transform-origin:50% 100%;animation:billow 22s ease-in-out infinite alternate}
+.backdrop .cloudy.warm>svg{fill:#FFF4D6;animation-duration:31s;animation-direction:alternate-reverse}
+.backdrop .cloudy:nth-child(3n)>svg{animation-duration:17s}
+.backdrop .balloon>svg{animation:floaty 7s ease-in-out infinite}
+.backdrop .kite>svg{animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+.backdrop .flock,.backdrop .plane{left:0;right:0}
+.backdrop .spark{width:7px;height:7px;border-radius:50%;background:#FFD875;box-shadow:0 0 10px 3px rgba(255,216,117,.7);animation:twinkleO 2.6s ease-in-out infinite alternate}
+.vee{position:absolute;left:-110px;width:100px;height:50px;animation:fly 30s linear infinite}
+.vee.rev{animation-name:flyr}.vee.rev .bird{transform:scaleX(-1)}
+.jet{position:absolute;left:-180px;width:clamp(80px,13vw,150px);animation:fly 46s linear infinite}
+.jet svg{display:block;width:100%;animation:floaty 6s ease-in-out infinite}
+.jet.rev{animation-name:flyr}.jet.rev svg{transform:scaleX(-1);animation:none}
+.jet.paper{width:clamp(26px,4vw,44px);animation-name:glide}
+.bsun{position:absolute;top:13vh;right:-34px;width:clamp(110px,26vw,220px);aspect-ratio:1;will-change:transform}
+/* Pause whatever is off screen so the visible part gets the whole frame budget */
+body.in-dawn .backdrop *,body.in-dawn .foreground *,body.in-dawn .card::before,body.in-dawn .card::after,body.in-dawn .note::before{animation-play-state:paused!important}
+body.past-dawn .stage *{animation-play-state:paused!important}
+
+.dawn{position:relative;height:175vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;overflow:hidden;contain:layout paint;
+  --sun-size:clamp(150px,36vmin,270px);background:linear-gradient(#CFE6F6 0%,#EAF4F8 36%,#FDFBF3 74%)}
+.sky-dusk,.sky-mid{position:absolute;inset:0;z-index:0;pointer-events:none;will-change:opacity;opacity:0}
+.sky-dusk{background:linear-gradient(#1D2150 0%,#463C76 36%,#A85C88 64%,#EE9468 84%,#FFC48A 100%)}
+.sky-mid{background:linear-gradient(#A9CFEE 0%,#FFE6BF 46%,#FFCDA0 80%,#FFBE90 100%)}
+.stars{position:absolute;inset:0 0 42% 0;z-index:1;opacity:0;will-change:opacity}
+.stars i{position:absolute;inset:0;animation:twinkleO 3.6s ease-in-out infinite alternate;
+  background-image:radial-gradient(1.6px 1.6px at 8% 22%,#fff 60%,transparent 62%),radial-gradient(1.3px 1.3px at 19% 58%,#fff 60%,transparent 62%),
+  radial-gradient(1.8px 1.8px at 31% 14%,#fff 60%,transparent 62%),radial-gradient(1.2px 1.2px at 44% 40%,#fff 60%,transparent 62%),
+  radial-gradient(1.6px 1.6px at 57% 12%,#fff 60%,transparent 62%),radial-gradient(1.3px 1.3px at 68% 48%,#fff 60%,transparent 62%),
+  radial-gradient(1.9px 1.9px at 79% 20%,#fff 60%,transparent 62%),radial-gradient(1.2px 1.2px at 90% 54%,#fff 60%,transparent 62%),
+  radial-gradient(1.4px 1.4px at 95% 10%,#fff 60%,transparent 62%),radial-gradient(1.2px 1.2px at 3% 70%,#fff 60%,transparent 62%)}
+
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;display:block}
+.hills.far{height:25%;z-index:1}.hills.near{height:17%;z-index:4}
+.hills.far.dusk{fill:#3A3568}.hills.far.day{fill:#BBD19C}
+.hills.near.dusk{fill:#221F45}.hills.near.day{fill:#93B26E}
+.hills.day{will-change:opacity}
+.lip{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px;z-index:6;fill:#E4F0FA;display:block}
+
+.sunbox{position:absolute;top:0;left:50%;z-index:2;width:var(--sun-size);height:var(--sun-size);margin-left:calc(var(--sun-size)/-2);will-change:transform;transform:translate3d(0,12vh,0)}
+.halo{position:absolute;inset:-95%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,110,.62),rgba(255,190,90,.22) 48%,transparent 72%);will-change:transform,opacity;animation:pulse 5.5s ease-in-out infinite}
+.sun{position:absolute;inset:0;animation:bob 7s ease-in-out infinite;will-change:transform}
+.sun svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.sun .rays-svg{animation:spin 70s linear infinite;will-change:transform}
+.sun .disc-svg{animation:breathe 5.5s ease-in-out infinite;will-change:transform}
+.sun .eyes{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+
+.cl{position:absolute;z-index:3;opacity:0;will-change:transform,opacity}
+.cl svg{display:block;width:100%;fill:#fff;opacity:.92;transform-origin:50% 100%;animation:billow var(--dur,15s) ease-in-out infinite alternate}
+.cl.small svg{opacity:.75}
+.birds{position:absolute;inset:0 0 45% 0;z-index:3;opacity:0;will-change:opacity}
+.bird{position:absolute;display:block;width:26px;aspect-ratio:30/16}
+.bird .wing{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#5E8DBB;stroke-width:2.6;stroke-linecap:round;
+  transform-origin:50% 62.5%;animation:flapL var(--fd,.46s) ease-in-out infinite alternate;will-change:transform}
+.bird .wr{animation-name:flapR}
+.birds>.bird{left:-40px;animation:fly 26s linear infinite}
+.bird.b1{top:22%}.bird.b2{top:36%;width:20px;animation-duration:33s;animation-delay:-9s}.bird.b3{top:12%;width:17px;animation-duration:39s;animation-delay:-21s}
+
+.titles{position:absolute;left:0;right:0;top:37%;z-index:5;text-align:center;padding-inline:max(16px,env(safe-area-inset-left,0px));will-change:transform}
+.titles .tag{font:400 clamp(34px,9vw,58px)/1.05 var(--script);margin:0}
+.titles h1{font:400 clamp(32px,9vw,64px)/1 var(--names);letter-spacing:.04em;text-transform:uppercase;margin:12px 0 0}
+.titles .hand{font:400 clamp(44px,11vw,72px)/.8 var(--hand);margin:0;display:inline-block;animation:sway 6.5s ease-in-out infinite}
+.titles .when{margin:12px 0 0;font-size:17px}
+.titles .hint{margin:14px 0 0;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;opacity:0}
+.titles .hint::after{content:"";display:block;width:10px;height:10px;margin:8px auto 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
+/* Title colour moves in three steps and fades between them, instead of being recalculated every frame */
+.titles .tag,.titles h1{color:var(--sun);transition:color .8s ease,text-shadow .8s ease}
+.titles .hand,.titles .when,.titles .hint{color:var(--sky);transition:color .8s ease,text-shadow .8s ease}
+.stage[data-phase="mid"] .titles>*{color:#2C3364}
+.stage[data-phase="dusk"] .titles .tag,.stage[data-phase="dusk"] .titles h1{color:#FFE7AE;text-shadow:0 1px 14px rgba(20,22,60,.45)}
+.stage[data-phase="dusk"] .titles .hand,.stage[data-phase="dusk"] .titles .when,.stage[data-phase="dusk"] .titles .hint{color:#E4EEF8;text-shadow:0 1px 14px rgba(20,22,60,.45)}
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;animation:letterIn .7s cubic-bezier(.2,.8,.2,1) both,wave 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*45ms),calc(700ms + var(--i)*110ms)}
+h1 .ch{animation:letterIn .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(500ms + var(--i)*40ms)}
+#thanks .ch{animation:wave 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*120ms)}
+
+.meadow{position:absolute;left:0;right:0;bottom:16px;height:24%;z-index:5;display:flex;justify-content:space-around;align-items:flex-end;padding:0 1.5%;pointer-events:none;
+  transform-origin:50% 100%;will-change:transform,opacity}
+.fl{display:block;width:clamp(30px,6.4vw,62px);height:calc(var(--h)*100%)}
+.fl svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;animation:sway 4.6s ease-in-out infinite;animation-delay:calc(var(--d)*-1);will-change:transform}
+footer{position:relative;padding-block:40px 0!important;overflow:hidden}
+.meadow.foot{position:relative;bottom:auto;height:120px;margin-top:10px}
+.meadow.foot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:#93B26E;border-radius:60% 60% 0 0/100% 100% 0 0;z-index:-1}
+
+/* Scroll reveal: only applied once the script is running, so nothing stays hidden without it */
+.rv{opacity:0;transform:translateY(28px) scale(.985)}
+.rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0ms)}
+.is-taken.rv.in{opacity:.62}
+.card{transition:box-shadow .25s ease}
+@media (hover:hover){.card.in:hover{box-shadow:0 14px 30px rgba(61,109,145,.18)}}
+.card,.note,.group{background:var(--paper)}
+.bar{background:rgba(236,245,251,.97);border-bottom-color:#D5E4F0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.multi{transition:opacity .4s ease,transform .4s ease}
+body.in-dawn .multi{opacity:0;transform:translateY(20px);pointer-events:none}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.035)}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(1.2deg)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes twinkleO{from{opacity:.45}to{opacity:1}}
+@keyframes billow{from{transform:translateX(-5vw) scale(.86)}50%{transform:translateX(1vw) scale(1.06)}to{transform:translateX(7vw) scale(1.22)}}
+@keyframes fly{from{transform:translate(0,0)}25%{transform:translate(28vw,-14px)}50%{transform:translate(56vw,6px)}75%{transform:translate(84vw,-10px)}to{transform:translate(calc(100vw + 80px),0)}}
+@keyframes flyr{from{transform:translate(calc(100vw + 220px),0)}25%{transform:translate(78vw,-12px)}50%{transform:translate(50vw,8px)}75%{transform:translate(22vw,-10px)}to{transform:translate(-80px,0)}}
+@keyframes glide{from{transform:translate(0,40px) rotate(-8deg)}30%{transform:translate(34vw,-20px) rotate(6deg)}60%{transform:translate(66vw,26px) rotate(-10deg)}to{transform:translate(calc(100vw + 240px),-30px) rotate(4deg)}}
+@keyframes flapL{from{transform:rotate(-26deg)}to{transform:rotate(22deg)}}
+@keyframes flapR{from{transform:rotate(26deg)}to{transform:rotate(-22deg)}}
+@keyframes sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes letterIn{from{opacity:0;transform:translateY(.6em) rotate(6deg)}to{opacity:1;transform:none}}
+@keyframes nudge{50%{transform:translateY(5px) rotate(45deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .dawn{height:auto}.stage{position:relative}
+  .stage *,.backdrop *,.meadow *,.ch{animation:none!important}
+  .rv{opacity:1;transform:none}
+}
+
+/* Decorations poke past the card edges. Clip them at the screen edge so the page can never become wider than the phone. */
+html{overflow-x:hidden}
+body{overflow-x:clip}
+main{overflow-x:clip}
+
+/* Sky bits peeking out from behind the cards */
+.grid{position:relative;z-index:0;row-gap:38px;column-gap:22px}
+.steps{position:relative;z-index:0;gap:18px}
+.card{position:relative;overflow:visible}
+.pic{border-radius:19px 19px 0 0;overflow:hidden}
+.card::before,.card::after,.note::before{content:"";position:absolute;z-index:-1;background:center/contain no-repeat;pointer-events:none}
+.note{position:relative;z-index:0}
+.note::before{width:120px;height:54px;top:-34px;right:-18px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%2090'%3E%3Cpath%20d='M36%2078a26%2026%200%200%201%204-52%2034%2034%200%200%201%2064-10%2028%2028%200%200%201%2048%2016%2024%2024%200%200%201%208%2046z'%20fill='%23fff'%20stroke='%23C9DDEE'%20stroke-width='3'/%3E%3C/svg%3E");animation:puff 11s ease-in-out infinite alternate}
+.pk-a::before{width:112px;height:50px;top:-30px;left:-16px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%2090'%3E%3Cpath%20d='M36%2078a26%2026%200%200%201%204-52%2034%2034%200%200%201%2064-10%2028%2028%200%200%201%2048%2016%2024%2024%200%200%201%208%2046z'%20fill='%23fff'%20stroke='%23C9DDEE'%20stroke-width='3'/%3E%3C/svg%3E");animation:puff 10s ease-in-out infinite alternate}
+.pk-a::after{width:50px;height:20px;top:-18px;right:36px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2070%2026'%3E%3Cg%20fill='none'%20stroke='%235E8DBB'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M2%2016Q9%206%2016%2016Q23%206%2030%2016'/%3E%3Cpath%20d='M40%2010Q46%202%2052%2010Q58%202%2064%2010'/%3E%3C/g%3E%3C/svg%3E");animation:hop 3.8s ease-in-out infinite}
+.pk-b::before{width:92px;height:40px;top:-30px;right:-14px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2036'%3E%3Cpath%20d='M10%2013L3%202h9l10%2010z'%20fill='%236C9CCB'/%3E%3Cpath%20d='M6%2020c0-5%206-8%2014-8h36c11%200%2022%204%2022%208s-11%208-22%208H20C12%2028%206%2025%206%2020z'%20fill='%23fff'%20stroke='%239DBBD6'%20stroke-width='2'/%3E%3Cpath%20d='M36%2021l-11%2013h10l15-13z'%20fill='%23F7BE4F'/%3E%3Cg%20fill='%236C9CCB'%3E%3Ccircle%20cx='38'%20cy='17'%20r='2.2'/%3E%3Ccircle%20cx='46'%20cy='17'%20r='2.2'/%3E%3Ccircle%20cx='54'%20cy='17'%20r='2.2'/%3E%3Cpath%20d='M62%2015h7c3%200%205%202%206%204H62z'/%3E%3C/g%3E%3C/svg%3E");animation:taxi 9s ease-in-out infinite alternate}
+.pk-c::before{width:62px;height:24px;top:-22px;left:30px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2070%2026'%3E%3Cg%20fill='none'%20stroke='%235E8DBB'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M2%2016Q9%206%2016%2016Q23%206%2030%2016'/%3E%3Cpath%20d='M40%2010Q46%202%2052%2010Q58%202%2064%2010'/%3E%3C/g%3E%3C/svg%3E");animation:hop 3.2s ease-in-out infinite}
+.pk-c::after{width:100px;height:46px;bottom:-26px;right:-18px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%2090'%3E%3Cpath%20d='M36%2078a26%2026%200%200%201%204-52%2034%2034%200%200%201%2064-10%2028%2028%200%200%201%2048%2016%2024%2024%200%200%201%208%2046z'%20fill='%23fff'%20stroke='%23C9DDEE'%20stroke-width='3'/%3E%3C/svg%3E");animation:puff 13s ease-in-out infinite alternate-reverse}
+.pk-d::before{width:44px;height:66px;top:-52px;left:24px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2060%2090'%3E%3Cpath%20d='M30%202C10%202%202%2018%202%2030c0%2016%2016%2028%2022%2036h12c6-8%2022-20%2022-36C58%2018%2050%202%2030%202z'%20fill='%23F7BE4F'/%3E%3Cpath%20d='M30%202c-9%2012-9%2048-4%2064h8c5-16%205-52-4-64z'%20fill='%236C9CCB'/%3E%3Cpath%20d='M24%2066l1.5%207M36%2066l-1.5%207'%20stroke='%238E6A3A'%20stroke-width='1.2'/%3E%3Crect%20x='24'%20y='73'%20width='12'%20height='9'%20rx='2'%20fill='%23B98A4A'/%3E%3C/svg%3E");animation:peeky 7s ease-in-out infinite}
+.pk-e::before{width:104px;height:48px;top:-30px;right:-18px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%2090'%3E%3Cpath%20d='M36%2078a26%2026%200%200%201%204-52%2034%2034%200%200%201%2064-10%2028%2028%200%200%201%2048%2016%2024%2024%200%200%201%208%2046z'%20fill='%23fff'%20stroke='%23C9DDEE'%20stroke-width='3'/%3E%3C/svg%3E");animation:puff 12s ease-in-out infinite alternate-reverse}
+.pk-e::after{width:34px;height:74px;top:-58px;left:34px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2044%2096'%3E%3Cpath%20d='M22%202L42%2026%2022%2056%202%2026z'%20fill='%23F08A4B'/%3E%3Cpath%20d='M22%202v54M2%2026h40'%20stroke='%23fff'%20stroke-width='1.4'%20opacity='.7'/%3E%3Cpath%20d='M22%2056c8%206-8%2012%200%2018s-8%2012%200%2020'%20fill='none'%20stroke='%236C9CCB'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3C/svg%3E");transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.pk-f::before{width:40px;height:60px;top:-48px;right:30px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2060%2090'%3E%3Cpath%20d='M30%202C10%202%202%2018%202%2030c0%2016%2016%2028%2022%2036h12c6-8%2022-20%2022-36C58%2018%2050%202%2030%202z'%20fill='%236C9CCB'/%3E%3Cpath%20d='M30%202c-9%2012-9%2048-4%2064h8c5-16%205-52-4-64z'%20fill='%23FFF3D3'/%3E%3Cpath%20d='M24%2066l1.5%207M36%2066l-1.5%207'%20stroke='%238E6A3A'%20stroke-width='1.2'/%3E%3Crect%20x='24'%20y='73'%20width='12'%20height='9'%20rx='2'%20fill='%23B98A4A'/%3E%3C/svg%3E");animation:peeky 8s ease-in-out infinite}
+.pk-f::after{width:80px;height:36px;bottom:-20px;left:-14px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%2090'%3E%3Cpath%20d='M36%2078a26%2026%200%200%201%204-52%2034%2034%200%200%201%2064-10%2028%2028%200%200%201%2048%2016%2024%2024%200%200%201%208%2046z'%20fill='%23fff'%20stroke='%23C9DDEE'%20stroke-width='3'/%3E%3C/svg%3E");animation:puff 9s ease-in-out infinite alternate}
+@keyframes puff{from{transform:translateX(-12px) scale(.9)}to{transform:translateX(14px) scale(1.14)}}
+@keyframes taxi{from{transform:translate(-26px,6px) rotate(-3deg)}to{transform:translate(10px,-4px) rotate(2deg)}}
+@keyframes peeky{0%,100%{transform:translateY(8px)}50%{transform:translateY(-6px)}}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-7px)}90%{transform:translateY(0)}95%{transform:translateY(-3px)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.card::before,.card::after,.note::before{animation:none!important}}
+
+/* A few things that fly over the cards now and then. They never block taps and only one or two are on screen at a time. */
+.foreground{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;transition:opacity .6s ease}
+body.in-dawn .foreground{opacity:0}
+.fg{position:absolute;will-change:transform}
+.f-balloon,.f-plane,.f-paper{filter:drop-shadow(0 7px 6px rgba(47,69,88,.2))}
+.fg svg{display:block;width:100%}
+.f-birds{left:0;top:30%;width:80px;height:40px;animation:passR 38s linear infinite;animation-delay:2s}
+.f-birds .bird{position:absolute}
+.f-balloon{left:74%;top:0;width:clamp(34px,7vw,56px);animation:riseUp 52s linear infinite;animation-delay:9s}
+.f-balloon svg{animation:floaty 5s ease-in-out infinite}
+.f-plane{left:0;top:58%;width:clamp(84px,18vw,150px);animation:passL 47s linear infinite;animation-delay:21s}
+.f-plane svg{transform:scaleX(-1)}
+.f-paper{left:0;top:16%;width:clamp(24px,5vw,40px);animation:passGlide 41s linear infinite;animation-delay:31s}
+@keyframes passR{0%{transform:translate(-140px,0)}12%{transform:translate(30vw,-22px)}24%{transform:translate(64vw,10px)}36%,100%{transform:translate(calc(100vw + 140px),-16px)}}
+@keyframes passL{0%{transform:translate(calc(100vw + 200px),0)}30%,100%{transform:translate(-260px,-34px)}}
+@keyframes riseUp{0%{transform:translate(0,calc(100vh + 110px))}22%{transform:translate(-26px,48vh)}44%,100%{transform:translate(8px,-170px)}}
+@keyframes passGlide{0%{transform:translate(-80px,30px) rotate(-8deg)}11%{transform:translate(32vw,-10px) rotate(8deg)}22%{transform:translate(66vw,36px) rotate(-10deg)}33%,100%{transform:translate(calc(100vw + 90px),0) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.foreground{display:none}}
+
 </style>
 </head>
 <body>
 
-<header class="hero wrap">
-  <!-- Sun, clouds and birds: drawn for this page -->
-  <svg viewBox="0 0 360 230" role="img" aria-label="A smiling sun with clouds and birds">
-    <g fill="#CFE2F3" opacity=".9">
-      <ellipse cx="42" cy="88" rx="38" ry="20"/><ellipse cx="66" cy="74" rx="24" ry="17"/>
-      <ellipse cx="318" cy="150" rx="40" ry="20"/><ellipse cx="296" cy="136" rx="24" ry="16"/>
-    </g>
-    <g fill="#F7BE4F" opacity=".92" transform="translate(180 112)">
-      <g id="rays">
-        <rect x="-11" y="-112" width="22" height="46" rx="9"/>
-        <rect x="-11" y="-112" width="22" height="46" rx="9" transform="rotate(30)"/>
-        <rect x="-11" y="-112" width="22" height="46" rx="9" transform="rotate(60)"/>
-        <rect x="-11" y="-112" width="22" height="46" rx="9" transform="rotate(90)"/>
-        <rect x="-11" y="-112" width="22" height="46" rx="9" transform="rotate(120)"/>
-        <rect x="-11" y="-112" width="22" height="46" rx="9" transform="rotate(150)"/>
-      </g>
-      <use href="#rays" transform="rotate(180)"/>
-    </g>
-    <circle cx="180" cy="112" r="56" fill="#F4B03A"/>
-    <g fill="none" stroke="#9A5B12" stroke-width="3.2" stroke-linecap="round">
-      <path d="M152 104q9-10 18 0"/><path d="M190 104q9-10 18 0"/><path d="M166 124q14 13 28 0"/>
-    </g>
-    <circle cx="146" cy="122" r="9" fill="#F08A4B" opacity=".45"/><circle cx="214" cy="122" r="9" fill="#F08A4B" opacity=".45"/>
-    <g fill="none" stroke="#6C9CCB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M58 30q8-8 14 2q8-9 16-3"/><path d="M300 78q7-7 12 2q7-8 14-3"/><path d="M40 168q6-6 11 2q6-7 12-2"/>
-    </g>
-  </svg>
-  <p class="tag">Here Comes The Son</p>
-  <h1 id="parents">Mathu &amp; Nikhil's</h1>
-  <p class="hand">Baby Registry</p>
-  <p class="when" id="when">Arriving March 2027</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="flower" viewBox="0 0 60 140">
+    <path d="M30 140 C27 110 33 80 30 46" fill="none" stroke="#6F8B4E" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="19" cy="98" rx="11" ry="5" fill="#86A562" transform="rotate(28 19 98)"/>
+    <ellipse cx="41" cy="80" rx="11" ry="5" fill="#7C9C58" transform="rotate(-30 41 80)"/>
+    <g fill="#F7BE4F"><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(0 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(30 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(60 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(90 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(120 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(150 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(180 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(210 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(240 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(270 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(300 30 34)"/><ellipse cx="30" cy="20" rx="4.6" ry="12" transform="rotate(330 30 34)"/></g><g fill="#F4A92B"><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(15 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(45 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(75 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(105 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(135 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(165 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(195 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(225 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(255 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(285 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(315 30 34)"/><ellipse cx="30" cy="23" rx="3.8" ry="9.5" transform="rotate(345 30 34)"/></g>
+    <circle cx="30" cy="34" r="8.5" fill="#A9690A"/><circle cx="30" cy="34" r="5" fill="#8A5206"/>
+  </symbol>
+  <symbol id="balloon" viewBox="0 0 60 90">
+    <path d="M30 2C10 2 2 18 2 30c0 16 16 28 22 36h12c6-8 22-20 22-36C58 18 50 2 30 2z" fill="#F7BE4F"/>
+    <path d="M30 2c-9 12-9 48-4 64h8c5-16 5-52-4-64z" fill="#6C9CCB"/>
+    <path d="M24 66l1.5 7M36 66l-1.5 7" stroke="#8E6A3A" stroke-width="1.2"/><rect x="24" y="73" width="12" height="9" rx="2" fill="#B98A4A"/>
+  </symbol>
+  <symbol id="balloon2" viewBox="0 0 60 90">
+    <path d="M30 2C10 2 2 18 2 30c0 16 16 28 22 36h12c6-8 22-20 22-36C58 18 50 2 30 2z" fill="#6C9CCB"/>
+    <path d="M30 2c-9 12-9 48-4 64h8c5-16 5-52-4-64z" fill="#FFF3D3"/>
+    <path d="M24 66l1.5 7M36 66l-1.5 7" stroke="#8E6A3A" stroke-width="1.2"/><rect x="24" y="73" width="12" height="9" rx="2" fill="#B98A4A"/>
+  </symbol>
+  <symbol id="balloon3" viewBox="0 0 60 90">
+    <path d="M30 2C10 2 2 18 2 30c0 16 16 28 22 36h12c6-8 22-20 22-36C58 18 50 2 30 2z" fill="#F08A4B"/>
+    <path d="M30 2c-9 12-9 48-4 64h8c5-16 5-52-4-64z" fill="#F7BE4F"/>
+    <path d="M24 66l1.5 7M36 66l-1.5 7" stroke="#8E6A3A" stroke-width="1.2"/><rect x="24" y="73" width="12" height="9" rx="2" fill="#B98A4A"/>
+  </symbol>
+  <symbol id="plane" viewBox="-74 0 156 36">
+    <path d="M-70 20H0" stroke="#fff" stroke-width="3.4" stroke-dasharray="7 8" stroke-linecap="round" opacity=".9"/>
+    <path d="M10 13L3 2h9l10 10z" fill="#6C9CCB"/>
+    <path d="M6 20c0-5 6-8 14-8h36c11 0 22 4 22 8s-11 8-22 8H20C12 28 6 25 6 20z" fill="#fff" stroke="#9DBBD6" stroke-width="2"/>
+    <path d="M36 21l-11 13h10l15-13z" fill="#F7BE4F"/>
+    <g fill="#6C9CCB"><circle cx="38" cy="17" r="2.2"/><circle cx="46" cy="17" r="2.2"/><circle cx="54" cy="17" r="2.2"/><path d="M62 15h7c3 0 5 2 6 4H62z"/></g>
+  </symbol>
+  <symbol id="paper" viewBox="0 0 40 30"><path d="M2 14L38 2 24 28 18 18z" fill="#fff" stroke="#9DBBD6" stroke-width="1.6" stroke-linejoin="round"/><path d="M38 2L18 18v8" fill="none" stroke="#9DBBD6" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="kite" viewBox="0 0 44 96">
+    <path d="M22 2L42 26 22 56 2 26z" fill="#F08A4B"/><path d="M22 2v54M2 26h40" stroke="#fff" stroke-width="1.4" opacity=".7"/>
+    <path d="M22 56c8 6-8 12 0 18s-8 12 0 20" fill="none" stroke="#6C9CCB" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 200 90">
+    <path d="M36 78 a26 26 0 0 1 4-52 a34 34 0 0 1 64-10 a28 28 0 0 1 48 16 a24 24 0 0 1 8 46 z"/>
+  </symbol>
+</defs></svg>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="bsun" id="bsun"><div class="sun">
+        <svg class="rays-svg" viewBox="-130 -130 260 260"><g fill="#F7BE4F"><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(0)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(30)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(60)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(90)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(120)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(150)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(180)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(210)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(240)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(270)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(300)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(330)"/></g></svg>
+        <svg class="disc-svg" viewBox="-130 -130 260 260"><defs><radialGradient id="disc2" cx="40%" cy="36%" r="75%"><stop offset="0" stop-color="#FFD875"/><stop offset=".6" stop-color="#F6B53F"/><stop offset="1" stop-color="#EE9F2A"/></radialGradient></defs>
+          <circle r="60" fill="url(#disc2)"/>
+          <g class="eyes" fill="none" stroke="#8E5310" stroke-width="3.4" stroke-linecap="round"><path d="M-29 -8q9 -10 18 0"/><path d="M11 -8q9 -10 18 0"/></g>
+          <path d="M-15 13q15 14 30 0" fill="none" stroke="#8E5310" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="-36" cy="11" r="9.5" fill="#F08A4B" opacity=".5"/><circle cx="36" cy="11" r="9.5" fill="#F08A4B" opacity=".5"/></svg>
+      </div></div>
+  <div class="bg cloudy " data-y="0.04" data-speed="0.05" style="left:-6%;width:clamp(120px,30vw,340px)"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+  <div class="bg cloudy warm" data-y="0.17" data-speed="0.11" style="left:62%;width:clamp(90px,22vw,260px)"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+  <div class="bg cloudy " data-y="0.3" data-speed="0.18" style="left:18%;width:clamp(70px,15vw,180px)"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+  <div class="bg cloudy " data-y="0.43" data-speed="0.07" style="left:74%;width:clamp(110px,26vw,300px)"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+  <div class="bg cloudy warm" data-y="0.55" data-speed="0.14" style="left:-10%;width:clamp(90px,20vw,240px)"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+  <div class="bg cloudy " data-y="0.66" data-speed="0.22" style="left:40%;width:clamp(60px,13vw,150px)"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+  <div class="bg cloudy " data-y="0.78" data-speed="0.16" style="left:80%;width:clamp(80px,18vw,210px)"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+  <div class="bg cloudy " data-y="0.9" data-speed="0.09" style="left:8%;width:clamp(120px,28vw,320px)"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+  <div class="bg cloudy warm" data-y="0.97" data-speed="0.25" style="left:52%;width:clamp(60px,12vw,140px)"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+  <div class="bg balloon " data-y="0.24" data-speed="0.3" style="left:86%;width:clamp(34px,6vw,62px)"><svg viewBox="0 0 60 90"><use href="#balloon"/></svg></div>
+  <div class="bg balloon 2" data-y="0.72" data-speed="0.36" style="left:3%;width:clamp(28px,5vw,52px)"><svg viewBox="0 0 60 90"><use href="#balloon2"/></svg></div>
+  <div class="bg balloon 3" data-y="0.02" data-speed="0.42" style="left:44%;width:clamp(24px,4vw,44px)"><svg viewBox="0 0 60 90"><use href="#balloon3"/></svg></div>
+  <div class="bg kite" data-y=".5" data-speed=".27" style="left:90%;width:clamp(26px,4.5vw,46px)"><svg viewBox="0 0 44 96"><use href="#kite"/></svg></div>
+  <div class="bg flock" data-y="0.1" data-speed="0.2"><div class="vee " style="animation-duration:30s;animation-delay:-4s"><span class="bird" style="left:26px;top:0px;width:26px;--fd:0.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:0px;top:15px;width:20px;--fd:0.47s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:54px;top:16px;width:20px;--fd:0.52s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div></div>
+  <div class="bg flock" data-y="0.36" data-speed="0.13"><div class="vee " style="animation-duration:38s;animation-delay:-19s"><span class="bird" style="left:26px;top:0px;width:26px;--fd:0.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:0px;top:15px;width:20px;--fd:0.47s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:54px;top:16px;width:20px;--fd:0.52s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:-22px;top:30px;width:16px;--fd:0.57s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:78px;top:31px;width:16px;--fd:0.62s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div></div>
+  <div class="bg flock" data-y="0.6" data-speed="0.26"><div class="vee " style="animation-duration:27s;animation-delay:-11s"><span class="bird" style="left:26px;top:0px;width:26px;--fd:0.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div></div>
+  <div class="bg flock" data-y="0.82" data-speed="0.17"><div class="vee rev" style="animation-duration:34s;animation-delay:-25s"><span class="bird" style="left:26px;top:0px;width:26px;--fd:0.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:0px;top:15px;width:20px;--fd:0.47s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:54px;top:16px;width:20px;--fd:0.52s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div></div>
+  <div class="bg flock" data-y="0.94" data-speed="0.3"><div class="vee rev" style="animation-duration:24s;animation-delay:-7s"><span class="bird" style="left:26px;top:0px;width:26px;--fd:0.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div></div>
+  <div class="bg plane" data-y="0.2" data-speed="0.09"><div class="jet " style="animation-duration:46s;animation-delay:-6s"><svg viewBox="-74 0 156 36"><use href="#plane"/></svg></div></div>
+  <div class="bg plane" data-y="0.68" data-speed="0.15"><div class="jet rev" style="animation-duration:58s;animation-delay:-30s"><svg viewBox="-74 0 156 36"><use href="#plane"/></svg></div></div>
+  <div class="bg plane" data-y=".44" data-speed=".34"><div class="jet paper" style="animation-duration:31s;animation-delay:-14s"><svg viewBox="0 0 40 30"><use href="#paper"/></svg></div></div>
+  <div class="bg spark" data-y="0.32" data-speed="0.1" style="left:51%"></div>
+  <div class="bg spark" data-y="0.65" data-speed="0.1" style="left:69%"></div>
+  <div class="bg spark" data-y="0.09" data-speed="0.32" style="left:8%"></div>
+  <div class="bg spark" data-y="0.91" data-speed="0.1" style="left:5%"></div>
+  <div class="bg spark" data-y="0.09" data-speed="0.2" style="left:9%"></div>
+  <div class="bg spark" data-y="0.24" data-speed="0.32" style="left:55%"></div>
+  <div class="bg spark" data-y="0.06" data-speed="0.32" style="left:16%"></div>
+  <div class="bg spark" data-y="0.95" data-speed="0.32" style="left:81%"></div>
+  <div class="bg spark" data-y="0.58" data-speed="0.1" style="left:74%"></div>
+  <div class="bg spark" data-y="0.59" data-speed="0.1" style="left:29%"></div>
+</div>
+
+<div class="foreground" aria-hidden="true">
+  <div class="fg f-birds"><span class="bird" style="left:26px;top:0;width:26px;--fd:.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:0;top:16px;width:20px;--fd:.47s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:56px;top:18px;width:20px;--fd:.5s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div>
+  <div class="fg f-balloon"><svg viewBox="0 0 60 90"><use href="#balloon"/></svg></div>
+  <div class="fg f-plane"><svg viewBox="-74 0 156 36"><use href="#plane"/></svg></div>
+  <div class="fg f-paper"><svg viewBox="0 0 40 30"><use href="#paper"/></svg></div>
+</div>
+
+<header class="dawn" id="dawn">
+  <div class="stage" id="stage">
+    <div class="sky-dusk" aria-hidden="true"></div><div class="sky-mid" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"><i></i></div>
+    <svg class="hills far dusk" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C140 40 300 120 470 70 C640 20 780 110 960 60 C1070 30 1150 70 1200 50 L1200 200 L0 200Z"/></svg>
+    <svg class="hills far day" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C140 40 300 120 470 70 C640 20 780 110 960 60 C1070 30 1150 70 1200 50 L1200 200 L0 200Z"/></svg>
+    <div class="cl" style="--from:-46vw;top:9%;left:4%;width:clamp(120px,22vw,250px)" aria-hidden="true"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+    <div class="cl" style="--from:52vw;top:20%;left:70%;width:clamp(110px,20vw,230px);--dur:19s" aria-hidden="true"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+    <div class="cl small" style="--from:-60vw;top:30%;left:16%;width:clamp(70px,12vw,140px);--dur:23s" aria-hidden="true"><svg viewBox="0 0 200 90"><use href="#cloud"/></svg></div>
+    <div class="sunbox" id="sunbox" aria-hidden="true">
+      <div class="halo" id="halo"></div>
+      <div class="sun">
+        <svg class="rays-svg" viewBox="-130 -130 260 260"><g fill="#F7BE4F"><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(0)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(30)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(60)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(90)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(120)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(150)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(180)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(210)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(240)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(270)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(300)"/><rect x="-9" y="-124" width="18" height="44" rx="9" transform="rotate(330)"/></g></svg>
+        <svg class="disc-svg" viewBox="-130 -130 260 260"><defs><radialGradient id="disc" cx="40%" cy="36%" r="75%"><stop offset="0" stop-color="#FFD875"/><stop offset=".6" stop-color="#F6B53F"/><stop offset="1" stop-color="#EE9F2A"/></radialGradient></defs>
+          <circle r="60" fill="url(#disc)"/>
+          <g class="eyes" fill="none" stroke="#8E5310" stroke-width="3.4" stroke-linecap="round"><path d="M-29 -8q9 -10 18 0"/><path d="M11 -8q9 -10 18 0"/></g>
+          <path d="M-15 13q15 14 30 0" fill="none" stroke="#8E5310" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="-36" cy="11" r="9.5" fill="#F08A4B" opacity=".5"/><circle cx="36" cy="11" r="9.5" fill="#F08A4B" opacity=".5"/></svg>
+      </div>
+    </div>
+    <div class="birds" aria-hidden="true">
+      <span class="bird b1"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span>
+      <span class="bird b2"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span>
+      <span class="bird b3"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span>
+    </div>
+    <div class="titles" id="titles">
+      <p class="tag" id="tagline">Here Comes The Son</p>
+      <h1 id="parents">Mathu &amp; Nikhil's</h1>
+      <p class="hand">Baby Registry</p>
+      <p class="when" id="when">Arriving March 2027</p>
+      <p class="hint" id="hint">Scroll to bring up the sun</p>
+    </div>
+    <svg class="hills near dusk" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C160 30 320 110 520 60 C700 15 860 100 1020 55 C1110 30 1170 60 1200 45 L1200 200 L0 200Z"/></svg>
+    <svg class="hills near day" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C160 30 320 110 520 60 C700 15 860 100 1020 55 C1110 30 1170 60 1200 45 L1200 200 L0 200Z"/></svg>
+    <div class="meadow" id="meadow" aria-hidden="true"><span class="fl" style="--h:0.78;--d:0s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:1;--d:0.6s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.62;--d:1.1s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.9;--d:0.3s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.7;--d:1.5s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:1;--d:0.9s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.66;--d:0.2s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.86;--d:1.3s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.74;--d:0.7s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span></div>
+    <svg class="lip" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C200 4 380 52 600 26 C820 0 1000 48 1200 20 L1200 60 L0 60Z"/></svg>
+  </div>
 </header>
 
 <main>
@@ -203,9 +472,10 @@ footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
   </section>
 </main>
 
-<footer class="wrap">
-  <p class="hand">Thank you</p>
-  <p>With love, <span id="foot-names">Mathu &amp; Nikhil</span></p>
+<footer>
+  <div class="wrap"><p class="hand" id="thanks">Thank you</p>
+  <p>With love, <span id="foot-names">Mathu &amp; Nikhil</span></p></div>
+  <div class="meadow foot" aria-hidden="true"><span class="fl" style="--h:0.78;--d:0s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:1;--d:0.6s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.62;--d:1.1s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.9;--d:0.3s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.7;--d:1.5s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:1;--d:0.9s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.66;--d:0.2s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.86;--d:1.3s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span><span class="fl" style="--h:0.74;--d:0.7s"><svg viewBox="0 0 60 140"><use href="#flower"/></svg></span></div>
 </footer>
 
 <button class="multi" id="multi" type="button">Check several items</button>
@@ -363,6 +633,160 @@ footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
     refreshTray();
   });
 })();
+</script>
+<script>
+/* Sunrise sample: scroll-linked sunrise, parallax layers, living details.
+   Per frame this script only writes transforms and opacities, on a fixed list of elements. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dawn = document.getElementById("dawn"), stage = document.getElementById("stage");
+  if (!dawn || !stage) return;
+  var $ = function (s) { return stage.querySelector(s); };
+  var sunbox = document.getElementById("sunbox"), bsun = document.getElementById("bsun");
+  var el = {
+    dusk: $(".sky-dusk"), mid: $(".sky-mid"), stars: $(".stars"), halo: document.getElementById("halo"),
+    farDay: $(".hills.far.day"), nearDay: $(".hills.near.day"), birds: $(".birds"),
+    titles: document.getElementById("titles"), meadow: document.getElementById("meadow"), hint: document.getElementById("hint"),
+    clouds: [].slice.call(stage.querySelectorAll(".cl"))
+  };
+  var from = el.clouds.map(function (c) { return parseFloat(getComputedStyle(c).getPropertyValue("--from")) || 0; });
+  var sky = [].slice.call(document.querySelectorAll(".backdrop .bg")).map(function (e) {
+    return { e: e, y: parseFloat(e.dataset.y), s: parseFloat(e.dataset.speed) };
+  });
+
+  function clamp(x) { return Math.max(0, Math.min(1, x)); }
+  function seg(p, a, b) { return clamp((p - a) / (b - a)); }
+
+  // Split headline text into letters so each can move on its own
+  function split(node) {
+    if (!node) return;
+    var i = 0, words = node.textContent.split(" ");
+    node.setAttribute("aria-label", node.textContent);
+    node.innerHTML = words.map(function (w) {
+      return '<span class="w" aria-hidden="true">' + w.split("").map(function (c) {
+        return '<span class="ch" style="--i:' + (i++) + '">' + c.replace(/&/g, "&amp;") + "</span>";
+      }).join("") + "</span>";
+    }).join(" ");
+  }
+  if (!reduce) { split(document.getElementById("tagline")); split(document.getElementById("parents")); split(document.getElementById("thanks")); }
+
+  var REST = 0.2;                       // how far the sun rises by itself on load
+  var L = { H: 0, W: 0, size: 0, travel: 0, dist: 1, vh: 0 };
+  function layout() {
+    L.H = stage.offsetHeight; L.W = stage.offsetWidth; L.vh = window.innerHeight;
+    L.size = sunbox.offsetWidth || 200;
+    L.travel = L.H * 0.84 - (L.H * 0.2 - L.size / 2);
+    // Pinned distance = the sun's remaining climb, so 1px of finger travel = 1px of sun travel.
+    if (!reduce) dawn.style.height = Math.round(L.H + L.travel * (1 - REST)) + "px";
+    L.dist = Math.max(1, dawn.offsetHeight - L.H);
+  }
+
+  var auto = reduce ? 1 : 0, target = reduce ? 1 : 0, shown = target, sp = 0, scrollY = 0;
+  var fx = 0, fy = 0, tx = 0, ty = 0, mode = "wheel", looping = false, phase = "", lastSky = -1;
+
+  function paintScene(p) {
+    var dusk = 1 - seg(p, 0.15, 0.5), cl = seg(p, 0.3, 0.85), bloom = seg(p, 0.3, 0.9);
+    el.dusk.style.opacity = dusk.toFixed(3);
+    el.mid.style.opacity = (seg(p, 0.12, 0.45) * (1 - seg(p, 0.68, 1))).toFixed(3);
+    el.stars.style.opacity = dusk.toFixed(3);
+    el.farDay.style.opacity = el.nearDay.style.opacity = seg(p, 0.1, 0.75).toFixed(3);
+    el.halo.style.opacity = (0.45 + 0.4 * p).toFixed(3);
+    el.birds.style.opacity = cl.toFixed(3);
+    for (var i = 0; i < el.clouds.length; i++) {
+      el.clouds[i].style.opacity = cl.toFixed(3);
+      el.clouds[i].style.transform = "translate3d(" + ((1 - cl) * from[i] * L.W / 100).toFixed(1) + "px,0,0)";
+    }
+    el.meadow.style.opacity = bloom.toFixed(3);
+    el.meadow.style.transform = "scale3d(1," + (0.35 + 0.65 * bloom).toFixed(3) + ",1)";
+    el.titles.style.transform = "translate3d(0," + (-14 * p).toFixed(1) + "px,0)";
+    el.hint.style.opacity = reduce ? 0 : (auto * (1 - seg(sp, 0, 0.18))).toFixed(3);
+    var ph = p < 0.3 ? "dusk" : p < 0.82 ? "mid" : "day";
+    if (ph !== phase) { phase = ph; stage.setAttribute("data-phase", ph); }
+  }
+  function paintSun(p) {
+    var x = Math.sin(Math.PI * p) * Math.min(L.W * 0.24, 200) + fx;
+    var y = L.H * 0.84 - L.travel * p + fy;
+    sunbox.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+    if (bsun) bsun.style.transform = "translate3d(" + (fx * 1.2).toFixed(1) + "px," + (fy * 1.2).toFixed(1) + "px,0)";
+  }
+  function paintSky() {
+    if (scrollY < L.dist - 4 || scrollY === lastSky) return;   // hidden behind the pinned scene until then
+    lastSky = scrollY;
+    var range = L.vh + 420;
+    for (var i = 0; i < sky.length; i++) {
+      var v = (sky[i].y * range - scrollY * sky[i].s) % range; if (v < 0) v += range;
+      sky[i].e.style.transform = "translate3d(0," + (v - 210).toFixed(1) + "px,0)";
+    }
+  }
+
+  // One loop eases everything toward where it should be, then stops when it gets there.
+  function tick() {
+    var k = mode === "touch" ? 0.6 : 0.16;      // touch already scrolls smoothly; wheels and keys jump, so ease more
+    shown += (target - shown) * k; if (Math.abs(target - shown) < 0.0004) shown = target;
+    fx += (tx - fx) * 0.09; fy += (ty - fy) * 0.09;
+    if (Math.abs(tx - fx) < 0.05) fx = tx; if (Math.abs(ty - fy) < 0.05) fy = ty;
+    paintScene(shown); paintSun(shown); paintSky();
+    if (shown !== target || fx !== tx || fy !== ty) requestAnimationFrame(tick); else looping = false;
+  }
+  function wake() { if (!looping) { looping = true; requestAnimationFrame(tick); } }
+  function read() {
+    scrollY = window.pageYOffset || 0;
+    sp = clamp(scrollY / L.dist);
+    target = reduce ? 1 : clamp(REST * auto + (1 - REST) * sp);
+    document.body.classList.toggle("in-dawn", scrollY < L.dist * 0.96);
+    document.body.classList.toggle("past-dawn", scrollY > L.dist + L.H);
+    wake();
+  }
+
+  layout();
+  window.addEventListener("scroll", read, { passive: true });
+  window.addEventListener("resize", function () { layout(); lastSky = -1; read(); });
+  window.addEventListener("wheel", function () { mode = "wheel"; }, { passive: true });
+  window.addEventListener("keydown", function () { mode = "wheel"; });
+
+  if (!reduce) {
+    // The sun leans gently toward the finger (or mouse), and settles back on release.
+    var point = function (x, y) {
+      tx = (x / L.W - 0.5) * 2 * Math.min(30, L.W * 0.075);
+      ty = (y / L.vh - 0.5) * 2 * Math.min(14, L.vh * 0.02);
+      wake();
+    };
+    var settle = function () { tx = 0; ty = 0; wake(); };
+    window.addEventListener("touchstart", function (e) { mode = "touch"; point(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    window.addEventListener("touchmove", function (e) { point(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    window.addEventListener("touchend", settle, { passive: true });
+    window.addEventListener("touchcancel", settle, { passive: true });
+    window.addEventListener("mousemove", function (e) { point(e.clientX, e.clientY); }, { passive: true });
+    document.addEventListener("mouseleave", settle);
+
+    // Opening: the sun comes up to the horizon on its own
+    var t0 = null;
+    var intro = function (ts) {
+      if (t0 === null) t0 = ts;
+      var t = clamp((ts - t0) / 3200);
+      auto = 1 - Math.pow(1 - t, 3);
+      target = clamp(REST * auto + (1 - REST) * sp); shown = Math.max(shown, target);
+      wake();
+      if (t < 1) requestAnimationFrame(intro);
+    };
+    paintScene(0); paintSun(0);
+    requestAnimationFrame(intro);
+  }
+  read();
+
+  // Reveal blocks as they scroll into view
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    [].forEach.call(document.querySelectorAll("#grid .card"), function (node, i) { node.classList.add("pk-" + "abcdef".charAt(i % 6)); });
+    [].forEach.call(document.querySelectorAll(".note, .steps li, .sec-head, #grid .card, footer .wrap"), function (node, i) {
+      node.classList.add("rv"); node.style.setProperty("--rd", (i % 3) * 90 + "ms"); io.observe(node);
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
