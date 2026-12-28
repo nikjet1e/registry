@@ -96,6 +96,9 @@ section{padding-block:34px 6px}
 .shops div{display:flex;flex-wrap:wrap;gap:6px}
 .shops a{font-size:14px;text-decoration:none;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--sky-deep);background:var(--cream)}
 .shops a:hover{border-color:var(--sky)}
+.shops .rows{flex-direction:column;flex-wrap:nowrap}
+.shops a.shop-row{display:block;padding:10px 12px;font-size:15px}
+.shops .rows + .more{margin-top:6px}
 
 /* WhatsApp buttons */
 .ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -262,6 +265,16 @@ footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
     if (s.indexOf("images/") === 0) { img.setAttribute("src", s.slice(7)); } else { img.remove(); }
   };
 
+  // Named shops show as full-width rows in the order listed; "Search ..." links show as small buttons below
+  function shopsHtml(shops) {
+    function link(s, cls) { return '<a' + (cls ? ' class="' + cls + '"' : "") + ' target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.name) + "</a>"; }
+    var isSearch = function (s) { return s.small === true || (s.big !== true && /^search\b/i.test(s.name)); };
+    var named = shops.filter(function (s) { return !isSearch(s); }), searches = shops.filter(isSearch);
+    return '<div class="shops"><span class="label">Where to buy</span>' +
+      (named.length ? '<div class="rows">' + named.map(function (s) { return link(s, "shop-row"); }).join("") + "</div>" : "") +
+      (searches.length ? '<div class="more">' + searches.map(function (s) { return link(s, ""); }).join("") + "</div>" : "") + "</div>";
+  }
+
   // One list: the things we picked first, then the pick-whatever-you-love items
   var TYPES = [
     { id: "all",  label: "All" },
@@ -298,8 +311,7 @@ footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
       (c.want ? '<p class="pnote want">We\'d love ' + esc(c.want) + "</p>" : "") +
       (love
         ? '<ul class="rules">' + c.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + '</ul><p class="anyshop">Any brand, from any shop you like.</p>'
-        : '<div class="shops"><span class="label">Where to buy</span><div>' +
-            c.shops.map(function (s) { return '<a target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.name) + "</a>"; }).join("") + "</div></div>") +
+        : shopsHtml(c.shops)) +
       '<div class="ask">' + askButtons(askMsg, c.askName) + "</div>" +
       pickBox(c.id, c.askName) +
       "</div></article>";

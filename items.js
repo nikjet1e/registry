@@ -5,6 +5,8 @@
    • To tag a favourite:          change  mostWanted: false  to  true
    • To show how many you'd like: fill in  want: "about 6"
    • To change a shop link:       edit the url inside shops: [...]
+                                  Shops show in the order listed. A name starting
+                                  with "Search" shows as a small button underneath.
    • Product photos:              drop a file named <id>.jpg into the images
                                   folder (for example images/bouncer.jpg)
 
@@ -70,49 +72,61 @@ window.REGISTRY = {
       approx: 1699, mostWanted: false, taken: false,
       note: "1st choice: Oat (pictured). 2nd choice: Almond. 3rd choice: Moon Grey.",
       shops: [
-        { name: "Babydash",       url: "https://www.babydash.com.my/catalogsearch/result/?q=next2me+forever" },
-        { name: "The Baby Store", url: "https://thebabystore.com.my/product/chicco-next2me-forever-the-ultimate-3-in-1-sleep-time-solution/" },
-        { name: "Search Shopee",  url: "https://shopee.com.my/search?keyword=Chicco%20Next2Me%20Forever" }
+        // Listed cheapest first, by the prices seen on 28 Dec 2026 (prices are not shown on the site).
+        { name: "Babydash",           url: "https://www.babydash.com.my/catalogsearch/result/?q=Chicco%3A+Next2Me+Forever" },   // RM1,699
+        { name: "Chicco Malaysia",    url: "https://chiccomalaysia.com/products/next2me-forever" },                               // RM1,799
+        { name: "The Baby Store",     url: "https://thebabystore.com.my/product/chicco-next2me-forever-the-ultimate-3-in-1-sleep-time-solution/" }, // RM1,799
+        { name: "Jumping Baby Jacks", url: "https://jumpingbabyjacks.com/product/sku-a-cc-nxt2m-frvr-unit-8942" },               // RM1,799
+        { name: "Shopee Mall",        url: "https://shopee.com.my/Chicco-Next2Me-Forever-(Included-Mattress)-3-in-1-Baby-Cot-Co-Sleep-Standalone-Toddler-Floor-Bed-Newborn-22kg-i.92533264.1790443598" }, // RM2,249
+        { name: "Search Shopee",      url: "https://shopee.com.my/search?keyword=Chicco%20Next2Me%20Forever" },
+        { name: "Search Lazada",      url: "https://www.lazada.com.my/catalog/?q=Chicco%20Next2Me%20Forever" }
       ]
     },
     {
       id: "monitor", kind: "Video monitor", name: "eufy Baby Monitor E21",
       approx: 999, mostWanted: false, taken: false,
-      note: "",
+      note: "Often sold out, so try the two searches first.",
       shops: [
-        { name: "Babydash",      url: "https://www.babydash.com.my/brand/eufy.html" },
-        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=eufy%20baby%20monitor%20E21" },
-        { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=eufy%20baby%20monitor%20E21" }
+        // big: true makes a Search link a full-width row; small: true makes a shop a small button underneath.
+        { name: "Search Shopee",       big: true,   url: "https://shopee.com.my/search?keyword=eufy%20baby%20monitor%20E21" },
+        { name: "Search Lazada",       big: true,   url: "https://www.lazada.com.my/catalog/?q=eufy%20baby%20monitor%20E21" },
+        { name: "eufy on Shopee Mall", small: true, url: "https://shopee.com.my/Anker-eufy-E21-Baby-Monitor-4K-UHD-with-8x-Zoom-Hybrid-Monitoring-with-AI-Detection-24-7-Recording-with-Local-Storage-i.1602526122.42412439921" }, // RM899.10 after voucher, sold out 28 Dec
+        { name: "Babydash",            small: true, url: "https://www.babydash.com.my/eufy-baby-monitor-e21.html" }  // RM999, out of stock 28 Dec
       ]
     },
     {
-      id: "highchair", kind: "High chair", name: "Abiie Beyond Y High Chair (Natural + Olive)",
+      id: "highchair", kind: "High chair", name: "Abiie Beyond Junior Y High Chair (Misty Grey + Dove Grey)",
       approx: 999, mostWanted: false, taken: false,
-      note: "",
+      note: "Colour: Misty Grey frame with Dove Grey cushion (pictured).",
       shops: [
-        { name: "Babydash",      url: "https://www.babydash.com.my/abiie-beyond-y-high-chair-natural-olive.html" },
-        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=Abiie%20Beyond%20Y%20high%20chair" },
-        { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=Abiie%20Beyond%20Y%20high%20chair" }
+        // Listed cheapest first, by the prices seen on 28 Dec 2026 for this chair in another colour.
+        { name: "Babydash",       url: "https://www.babydash.com.my/brand/abiie.html" },                          // RM999 (Natural Olive)
+        { name: "Abiie Malaysia", url: "https://my.abiie.com/products/beyond-junior-tyk-high-chair" },           // RM1,199
+        { name: "Search Shopee",  url: "https://shopee.com.my/search?keyword=Abiie%20Beyond%20Junior%20Y%20high%20chair%20grey" },
+        { name: "Search Lazada",  url: "https://www.lazada.com.my/catalog/?q=Abiie%20Beyond%20Junior%20Y%20high%20chair%20grey" }
       ]
     },
     {
       id: "playmat", kind: "Play mat", name: "MyLo LUXE Foldable Play Mat (Grey / Beige)",
       approx: 540, mostWanted: false, taken: false,
-      note: "200 x 140 cm size",
+      note: "200 x 140 cm size. Hard to find in stock, so try the two searches first.",
       shops: [
-        { name: "Babydash",      url: "https://www.babydash.com.my/brand/mylo.html" },
-        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=MyLo%20LUXE%20foldable%20play%20mat" },
-        { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=MyLo%20LUXE%20foldable%20play%20mat" }
+        { name: "Search Shopee", big: true,   url: "https://shopee.com.my/search?keyword=MyLo%20LUXE%20foldable%20play%20mat%20200x140" },
+        { name: "Search Lazada", big: true,   url: "https://www.lazada.com.my/catalog/?q=MyLo%20LUXE%20foldable%20play%20mat%20200x140" },
+        { name: "Babydash",      small: true, url: "https://www.babydash.com.my/mylo-luxe-foldable-baby-play-mat-200x140x4cm-white-grey.html" }  // RM580, White/Grey, out of stock 28 Dec
       ]
     },
     {
       id: "babybjorn", kind: "Bouncer", name: "BabyBjörn Bouncer Balance Soft (Silver/White, Mesh)",
-      approx: 950, mostWanted: false, taken: false,
-      note: "Mesh fabric, please",
+      approx: 999, mostWanted: false, taken: false,
+      note: "Mesh fabric, please.",
       shops: [
-        { name: "Babydash",      url: "https://www.babydash.com.my/catalogsearch/result/?q=babybjorn+bouncer" },
-        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=BabyBjorn%20Bouncer%20Balance%20Soft%20mesh%20silver%20white" },
-        { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=BabyBjorn%20Bouncer%20Balance%20Soft%20mesh%20silver%20white" }
+        // Listed cheapest first, by the prices seen on 28 Dec 2026 (prices are not shown on the site).
+        { name: "Babydash",             url: "https://www.babydash.com.my/babybjorn-bouncer-balance-soft-mesh-grey-frame-silver-white.html" },                 // RM999, in stock
+        { name: "Mothercare",           url: "https://www.mothercare.com.my/products/babybja-rn-bouncer-balance-soft-mesh-grey-frame?variant=46662252462326" }, // RM999, free travel bag
+        { name: "Mothercare on Shopee", url: "https://shopee.com.my/BabyBjorn-Bouncer-Balance-Soft-Mesh-Grey-Frame-Assorted-Colours-i.373451462.40537332979" }, // RM1,177 after voucher
+        { name: "Search Shopee",        url: "https://shopee.com.my/search?keyword=BabyBjorn%20Bouncer%20Balance%20Soft%20mesh%20silver%20white" },
+        { name: "Search Lazada",        url: "https://www.lazada.com.my/catalog/?q=BabyBjorn%20Bouncer%20Balance%20Soft%20mesh%20silver%20white" }
       ]
     },
     {
