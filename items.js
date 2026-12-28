@@ -24,8 +24,8 @@ window.REGISTRY = {
       Mathu: ""
     },
 
-    // "Chip in as a group gift" appears on products priced above this (RM).
-    groupGiftAbove: 100
+    // The "Good for a group gift" tag shows on products priced at or above this (RM).
+    groupGiftFrom: 500
   },
 
   /* ---------- Pick whatever you love (no brands, no links) ---------- */
@@ -47,7 +47,7 @@ window.REGISTRY = {
       rules: ["No “Newborn” or “NB” sizes, please", "100% cotton where possible"],
       items: [
         { id: "onesies-0-3",    name: "Short-sleeve onesies",   detail: "Size 0–3 months", want: "", taken: false },
-        { id: "sleepsuits-0-3", name: "Long-sleeve sleepsuits", detail: "Size 0–3 months", want: "", taken: false }
+        { id: "sleepsuits-0-3", name: "Long-sleeve sleepsuits", detail: "Size 0–3 months. Zip all the way down, or a 2-way zip", want: "", taken: false }
       ]
     },
     {
@@ -56,21 +56,21 @@ window.REGISTRY = {
       rules: ["Any size from 3–6 or 6–9 months", "A mix of sizes helps", "100% cotton where possible"],
       items: [
         { id: "onesies-3-9",    name: "Short-sleeve onesies",   detail: "Size 3–6 or 6–9 months", want: "", taken: false },
-        { id: "sleepsuits-3-9", name: "Long-sleeve sleepsuits", detail: "Size 3–6 or 6–9 months", want: "", taken: false }
+        { id: "sleepsuits-3-9", name: "Long-sleeve sleepsuits", detail: "Size 3–6 or 6–9 months. Zip all the way down, or a 2-way zip", want: "", taken: false }
       ]
     }
   ],
 
   /* ---------- Specific items ----------
      approx is the rough price in RM. Guests never see it; it only decides
-     the price band and whether the group-gift option shows.            */
+     the price band and whether the group-gift tag shows.              */
   products: [
     {
-      id: "crib", kind: "Bedside crib", name: "Chicco Next2Me Forever (Moon Grey)",
+      id: "crib", kind: "Bedside crib", name: "Chicco Next2Me Forever (Oat)",
       approx: 1699, mostWanted: false, taken: false,
-      note: "",
+      note: "1st choice: Oat (pictured). 2nd choice: Almond. 3rd choice: Moon Grey.",
       shops: [
-        { name: "Babydash",       url: "https://www.babydash.com.my/chicco-next2me-forever-co-sleeping-cot-moon-grey.html" },
+        { name: "Babydash",       url: "https://www.babydash.com.my/catalogsearch/result/?q=next2me+forever" },
         { name: "The Baby Store", url: "https://thebabystore.com.my/product/chicco-next2me-forever-the-ultimate-3-in-1-sleep-time-solution/" },
         { name: "Search Shopee",  url: "https://shopee.com.my/search?keyword=Chicco%20Next2Me%20Forever" }
       ]
@@ -106,13 +106,13 @@ window.REGISTRY = {
       ]
     },
     {
-      id: "bouncer", kind: "Bouncer", name: "Chicco Hoopla Bouncer (Moon Grey)",
-      approx: 359, mostWanted: false, taken: false,
-      note: "",
+      id: "babybjorn", kind: "Bouncer", name: "BabyBjörn Bouncer Balance Soft (Silver/White, Mesh)",
+      approx: 950, mostWanted: false, taken: false,
+      note: "Mesh fabric, please",
       shops: [
-        { name: "Babydash",      url: "https://www.babydash.com.my/chicco-hoopla-bouncer-moon-grey.html" },
-        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=Chicco%20Hoopla%20bouncer" },
-        { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=Chicco%20Hoopla%20bouncer" }
+        { name: "Babydash",      url: "https://www.babydash.com.my/catalogsearch/result/?q=babybjorn+bouncer" },
+        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=BabyBjorn%20Bouncer%20Balance%20Soft%20mesh%20silver%20white" },
+        { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=BabyBjorn%20Bouncer%20Balance%20Soft%20mesh%20silver%20white" }
       ]
     },
     {
@@ -126,9 +126,9 @@ window.REGISTRY = {
       ]
     },
     {
-      id: "pillow", kind: "Nursing pillow", name: "My Brest Friend Nursing Pillow (Original)",
+      id: "pillow", kind: "Nursing pillow", name: "My Brest Friend Nursing Pillow (Original, Horizon)",
       approx: 239, mostWanted: false, taken: false,
-      note: "",
+      note: "1st choice: Horizon (blue, pictured). 2nd choice: Flowing Fans (grey).",
       shops: [
         { name: "Babydash",      url: "https://www.babydash.com.my/brand/my-brest-friend.html" },
         { name: "Babyland SS2",  url: "https://babylandss2.com/products/my-brest-friend-nursing-pillow-original-horizon" },
@@ -146,9 +146,9 @@ window.REGISTRY = {
       ]
     },
     {
-      id: "changingmat", kind: "Changing mat", name: "Mamas & Papas Changing Mat Essential",
+      id: "changingmat", kind: "Changing mat", name: "Mamas & Papas Changing Mat Essential (Jungle Alphabet)",
       approx: 109, mostWanted: false, taken: false,
-      note: "",
+      note: "1st choice: Jungle Alphabet (pictured). 2nd choice: Safari Adventure. 3rd choice: Seal Friends.",
       shops: [
         { name: "Mothercare",    url: "https://www.mothercare.com.my/products/mamas-papas-changing-mat-essential" },
         { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=Mamas%20%26%20Papas%20changing%20mat" },
@@ -156,9 +156,9 @@ window.REGISTRY = {
       ]
     },
     {
-      id: "tub", kind: "Bath tub", name: "CUDDLEB NeoSafe Foldable Bath Tub with Stand",
+      id: "tub", kind: "Bath tub", name: "CUDDLEB NeoSafe Foldable Bath Tub with Stand (Oat)",
       approx: 67, mostWanted: false, taken: false,
-      note: "",
+      note: "Colour: Oat. On Shopee, choose the variation “OATTM StabilityStand”.",
       shops: [
         { name: "Shopee",        url: "https://my.shp.ee/3psSLJzh" },
         { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=CUDDLEB%20NeoSafe%20baby%20bath%20tub" }
