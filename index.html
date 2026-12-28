@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mathu &amp; Nikhil's Baby Registry</title>
+<meta name="description" content="Here comes the son. Gift ideas for Mathu and Nikhil's baby, arriving March 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Lobster&family=Mrs+Saint+Delafield&family=Oxygen:wght@400;700&display=swap">
+<style>
+/* Layout: one centred column; a sunny header, the note, then two shelves of gifts. */
+:root{
+  color-scheme: light;
+  --cream:#FDFBF3; --paper:#FFFFFF; --sun:#F4B03A; --sun-deep:#A9690A; --sun-wash:#FFF3D3;
+  --sky:#3D6D91; --sky-deep:#2C5475; --ink:#2F4558; --muted:#6B7C8A; --cloud:#E1EDF7;
+  --leaf:#6F8B4E; --leaf-wash:#EEF3E4; --line:#EADFC6; --gone:#9AA3AA;
+  --script:"Lobster","Brush Script MT",cursive;
+  --names:"Antic Didone","Didot","Bodoni MT",Georgia,serif;
+  --hand:"Mrs Saint Delafield","Snell Roundhand",cursive;
+  --body:"Oxygen","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 var(--body)}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:var(--sky-deep)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Header */
+.hero{text-align:center;padding-block:8px 28px}
+.hero svg{width:min(360px,82%);height:auto;display:block;margin:0 auto -6px}
+.hero .tag{font:400 clamp(34px,9vw,54px)/1.05 var(--script);color:var(--sun);margin:0}
+.hero h1{font:400 clamp(34px,9.5vw,64px)/1 var(--names);letter-spacing:.04em;text-transform:uppercase;color:var(--sun);margin:14px 0 0}
+.hero .hand{font:400 clamp(44px,11vw,70px)/.8 var(--hand);color:var(--sky);margin:0}
+.hero .when{margin:14px 0 0;color:var(--sky);font-size:17px}
+
+/* Note + steps */
+.note{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;max-width:680px;margin:0 auto}
+.note h2{font:400 26px/1.2 var(--script);color:var(--sun-deep);margin:0 0 8px}
+.note p{margin:0 0 10px}.note p:last-child{margin:0}
+.steps{list-style:none;margin:22px auto 0;padding:0;max-width:880px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.steps li{background:var(--sun-wash);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.steps b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#fff;display:grid;place-items:center;font-size:15px}
+.steps span{font-size:15px}.steps em{font-style:normal;font-weight:700;color:var(--sky-deep)}.steps strong{display:block;color:var(--sky-deep)}
+
+/* Toolbar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(253,251,243,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:28px}
+.bar .wrap{display:flex;flex-direction:column;gap:6px;padding-block:8px}
+@media (min-width:900px){.bar .wrap{flex-direction:row;gap:18px}.bar .chips{flex:none;width:auto}}
+.chips{display:flex;gap:8px;width:100%;min-width:0;overflow-x:auto;scrollbar-width:none;padding-block:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip-btn{flex:none;white-space:nowrap}
+
+.chip-btn,.multi{font:700 14px/1 var(--body);border-radius:999px;padding:9px 14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.chip-btn[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#fff}
+.multi{position:fixed;z-index:9;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--sky);border-color:var(--sky);color:#fff;padding:14px 18px;font-size:15px;box-shadow:0 6px 18px rgba(47,69,88,.28)}
+body.selecting .multi{display:none}
+body{padding-bottom:84px}
+
+/* Sections */
+section{padding-block:34px 6px}
+.sec-head{text-align:center;margin-bottom:18px}
+.sec-head h2{font:400 clamp(30px,7vw,40px)/1.1 var(--script);color:var(--sun-deep);margin:0;text-wrap:balance}
+.sec-head p{margin:6px auto 0;max-width:560px;color:var(--muted)}
+
+/* Cards */
+.rules{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.rules li{background:var(--leaf-wash);color:#4C6332;border-radius:999px;padding:4px 10px;font-size:13px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.pic{position:relative;height:120px;background:var(--sun-wash);display:grid;place-items:center;color:var(--sun-deep)}
+.pic.has-photo{height:auto;aspect-ratio:4/3}
+.pic svg{width:44px;height:44px;opacity:.75;margin-bottom:18px}
+.pic span{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.pic.has-photo img{opacity:1;background:#fff}
+.body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kind{margin:0;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card h3{margin:-6px 0 0;font:700 18px/1.3 var(--body);color:var(--ink);text-wrap:balance}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag-pill{border-radius:999px;padding:4px 10px;font-size:13px;background:var(--cloud);color:var(--sky-deep)}
+.tag-pill.star{background:var(--sun);color:#fff;font-weight:700}
+.tag-pill.group-ok{background:var(--leaf-wash);color:#4C6332}
+.tag-pill.love{background:var(--sun-wash);color:var(--sun-deep);font-weight:700}
+.tag-pill.ours{background:var(--sky);color:#fff;font-weight:700}
+.card .rules{margin:0}
+.anyshop{margin:auto 0 0;color:var(--muted);font-size:14px}
+.want{color:var(--sun-deep);font-weight:700}
+.pnote{margin:0;color:var(--muted);font-size:14px}
+.shops{margin-top:auto}
+.label{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.shops div{display:flex;flex-wrap:wrap;gap:6px}
+.shops a{font-size:14px;text-decoration:none;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--sky-deep);background:var(--cream)}
+.shops a:hover{border-color:var(--sky)}
+
+/* WhatsApp buttons */
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.wa{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px;background:var(--sky);color:#fff;text-decoration:none;font:700 14px/1.1 var(--body);padding:8px 6px;text-align:center;white-space:nowrap}
+.wa:hover{background:var(--sky-deep)}
+.wa svg{width:17px;height:17px;flex:none}
+.wa.soft{background:var(--paper);color:var(--sky-deep);border:1.5px solid var(--sky)}
+details.together{margin-top:8px;font-size:14.5px}
+details.together summary{cursor:pointer;color:#4C6332;font-weight:700;padding:6px 0}
+details.together p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.pick{display:none;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--sun-wash);font-weight:700;font-size:14.5px;cursor:pointer}
+.pick input{width:20px;height:20px;accent-color:var(--sky)}
+body.selecting .pick{display:flex}
+body.selecting main .ask,body.selecting main details.together{display:none}
+
+/* Taken */
+.is-taken{opacity:.62}
+.is-taken .pic img{filter:grayscale(1)}
+.gone{display:inline-block;background:var(--gone);color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.is-taken .ask,.is-taken details.together,.is-taken .pick,.is-taken .shops{display:none!important}
+
+.empty{text-align:center;color:var(--muted);padding:18px 0}
+
+/* Bottom tray */
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(47,69,88,.12);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+.tray .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tray p{margin:0;flex:1;min-width:150px;font-weight:700}
+.tray .ask{order:3;flex:1 0 100%}
+.tray .ask{margin:0}
+.tray .ask:empty{display:none}
+.tray button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:6px}
+.tray #tray-done{color:var(--sky-deep);font-weight:700}
+body.has-tray{padding-bottom:150px}
+
+footer{text-align:center;padding-block:40px 48px;color:var(--muted)}
+footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
+@media (prefers-reduced-motion:no-preference){.card,.chip-btn,.wa{transition:background-color .15s,border-color .15s,opacity .15s}}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <!-- Sun, clouds and birds: drawn for this page -->
+  <svg viewBox="0 0 360 230" role="img" aria-label="A smiling sun with clouds and birds">
+    <g fill="#CFE2F3" opacity=".9">
+      <ellipse cx="42" cy="88" rx="38" ry="20"/><ellipse cx="66" cy="74" rx="24" ry="17"/>
+      <ellipse cx="318" cy="150" rx="40" ry="20"/><ellipse cx="296" cy="136" rx="24" ry="16"/>
+    </g>
+    <g fill="#F7BE4F" opacity=".92" transform="translate(180 112)">
+      <g id="rays">
+        <rect x="-11" y="-112" width="22" height="46" rx="9"/>
+        <rect x="-11" y="-112" width="22" height="46" rx="9" transform="rotate(30)"/>
+        <rect x="-11" y="-112" width="22" height="46" rx="9" transform="rotate(60)"/>
+        <rect x="-11" y="-112" width="22" height="46" rx="9" transform="rotate(90)"/>
+        <rect x="-11" y="-112" width="22" height="46" rx="9" transform="rotate(120)"/>
+        <rect x="-11" y="-112" width="22" height="46" rx="9" transform="rotate(150)"/>
+      </g>
+      <use href="#rays" transform="rotate(180)"/>
+    </g>
+    <circle cx="180" cy="112" r="56" fill="#F4B03A"/>
+    <g fill="none" stroke="#9A5B12" stroke-width="3.2" stroke-linecap="round">
+      <path d="M152 104q9-10 18 0"/><path d="M190 104q9-10 18 0"/><path d="M166 124q14 13 28 0"/>
+    </g>
+    <circle cx="146" cy="122" r="9" fill="#F08A4B" opacity=".45"/><circle cx="214" cy="122" r="9" fill="#F08A4B" opacity=".45"/>
+    <g fill="none" stroke="#6C9CCB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M58 30q8-8 14 2q8-9 16-3"/><path d="M300 78q7-7 12 2q7-8 14-3"/><path d="M40 168q6-6 11 2q6-7 12-2"/>
+    </g>
+  </svg>
+  <p class="tag">Here Comes The Son</p>
+  <h1 id="parents">Mathu &amp; Nikhil's</h1>
+  <p class="hand">Baby Registry</p>
+  <p class="when" id="when">Arriving March 2027</p>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="note">
+      <h2>A little note before you shop 🤍</h2>
+      <p>For clothes, swaddles and cloths we haven't listed specific brands, so please pick whatever you love!</p>
+      <p>Our only request is <strong>100% cotton where possible</strong>, and as little polyester as possible, to keep baby cool and comfy in our weather. Thank you!</p>
+    </div>
+    <ol class="steps" aria-label="How this works">
+      <li><b>1</b><span><strong>Pick something</strong>Anything on this page would be lovely.</span></li>
+      <li><b>2</b><span><strong>Check with us</strong>Tap Ask Nikhil or Ask Mathu to see if it's still free. Checking more than one? Tap <em>Check several items</em>.</span></li>
+      <li><b>3</b><span><strong>Buy once we confirm</strong>Please wait for Nikhil or Mathu to reply before you buy. Then use a shop listed, or your own favourite.</span></li>
+    </ol>
+  </div>
+
+  <div class="bar">
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Filter by type" id="types"></div>
+      <div class="chips" role="group" aria-label="Filter by budget" id="chips"></div>
+    </div>
+  </div>
+
+  <section class="wrap" id="list-sec">
+    <div class="sec-head">
+      <h2>Gift ideas</h2>
+      <p>Some we've picked ourselves. For the rest, pick whatever you love.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nothing matches both filters. Try another combination above.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="hand">Thank you</p>
+  <p>With love, <span id="foot-names">Mathu &amp; Nikhil</span></p>
+</footer>
+
+<button class="multi" id="multi" type="button">Check several items</button>
+
+<div class="tray" id="tray" hidden>
+  <div class="wrap">
+    <p id="tray-count">0 items chosen</p>
+    <div class="ask" id="tray-ask"></div>
+    <button type="button" id="tray-clear">Clear</button>
+    <button type="button" id="tray-done">Done</button>
+  </div>
+</div>
+
+<noscript><p style="text-align:center;padding:20px">Please turn on JavaScript to see the gift list.</p></noscript>
+
+<script src="items.js"></script>
+<script>
+(function () {
+  "use strict";
+  var R = window.REGISTRY;
+  if (!R) { document.getElementById("empty").hidden = false; document.getElementById("empty").textContent = "The gift list could not be loaded."; return; }
+  var S = R.settings, WHO = Object.keys(S.whatsapp);
+  var BANDS = [
+    { id: "all",  label: "Any budget" },
+    { id: "low",  label: "Under RM150" },
+    { id: "mid",  label: "RM150 to 500" },
+    { id: "high", label: "RM500 to 1K" },
+    { id: "top",  label: "RM1K and above" }
+  ];
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+  var GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function band(p) { return p.approx < 150 ? "low" : p.approx <= 500 ? "mid" : p.approx < 1000 ? "high" : "top"; }
+  function bandLabel(id) { return BANDS.filter(function (b) { return b.id === id; })[0].label; }
+  function waLink(who, text) {
+    var n = String(S.whatsapp[who] || "").replace(/\D/g, "");
+    return "https://wa.me/" + n + "?text=" + encodeURIComponent(text);
+  }
+  function askMsg(who, name) { return "Hi " + who + "! I'd like to get \"" + name + "\" from your baby registry. Has anyone bought it yet?"; }
+  function chipMsg(who, name) { return "Hi " + who + "! I'd like to chip in towards \"" + name + "\" from your baby registry. Is it still open?"; }
+  function listMsg(who, names) { return "Hi " + who + "! I'm looking at these from your baby registry:\n" + names.map(function (n) { return "• " + n; }).join("\n") + "\nHave any of them been bought yet?"; }
+  function askButtons(fn, name, soft) {
+    return WHO.map(function (w) {
+      return '<a class="wa' + (soft ? " soft" : "") + '" target="_blank" rel="noopener" href="' + esc(waLink(w, fn(w, name))) + '">' + ICON + "Ask " + esc(w) + "</a>";
+    }).join("");
+  }
+  function pickBox(id, name) {
+    return '<label class="pick"><input type="checkbox" data-pick="' + esc(id) + '" data-name="' + esc(name) + '">Add to my list to check</label>';
+  }
+
+  // Header text from settings
+  document.getElementById("parents").textContent = S.parents + "'s";
+  document.getElementById("foot-names").textContent = S.parents;
+  document.getElementById("when").textContent = "Arriving " + S.arriving;
+
+  // One list: the things we picked first, then the pick-whatever-you-love items
+  var TYPES = [
+    { id: "all",  label: "All" },
+    { id: "ours", label: "Picked by us" },
+    { id: "love", label: "Pick whatever you love" }
+  ];
+  var list = R.products.map(function (p) {
+    return { type: "ours", id: p.id, kind: p.kind, name: p.name, askName: p.name, band: band(p), taken: p.taken,
+             mostWanted: p.mostWanted, note: p.note, shops: p.shops, together: p.approx > S.groupGiftAbove };
+  });
+  R.open.forEach(function (g) {
+    var clothes = g.id.indexOf("clothes") === 0, short = g.title.replace(/^Baby clothes:\s*/, "");
+    g.items.forEach(function (it) {
+      list.push({ type: "love", id: it.id, kind: g.title, name: it.name, askName: it.name + (clothes ? " (" + short + ")" : ""),
+                  band: "low", taken: it.taken, note: it.detail, want: it.want, rules: g.rules });
+    });
+  });
+  list.sort(function (a, b) { return (a.taken ? 1 : 0) - (b.taken ? 1 : 0); });
+
+  document.getElementById("grid").innerHTML = list.map(function (c) {
+    var love = c.type === "love";
+    var src = (window.REGISTRY_IMG && window.REGISTRY_IMG[c.id]) || ("images/" + c.id + ".jpg");
+    return '<article class="card' + (c.taken ? " is-taken" : "") + '" data-band="' + c.band + '" data-type="' + c.type + '">' +
+      '<div class="pic">' + GIFT + "<span>" + esc(love ? "Your choice" : c.kind) + '</span><img src="' + esc(src) + '" alt="' + esc(c.name) + '" onload="this.parentNode.classList.add(&quot;has-photo&quot;)" onerror="this.remove()"></div>' +
+      '<div class="body"><p class="kind">' + esc(c.kind) + "</p><h3>" + esc(c.name) + "</h3>" +
+      '<div class="tags">' +
+        (c.taken ? '<span class="gone">' + (love ? "We have enough now" : "Already gifted") + "</span>" : "") +
+        (love ? '<span class="tag-pill love">Pick whatever you love</span>' : '<span class="tag-pill ours">Picked by us</span>') +
+        (c.mostWanted && !c.taken ? '<span class="tag-pill star">Most wanted</span>' : "") +
+        '<span class="tag-pill">' + bandLabel(c.band) + "</span>" +
+        (c.together && !c.taken ? '<span class="tag-pill group-ok">Good for a group gift</span>' : "") +
+      "</div>" +
+      (c.note ? '<p class="pnote">' + esc(c.note) + "</p>" : "") +
+      (c.want ? '<p class="pnote want">We\'d love ' + esc(c.want) + "</p>" : "") +
+      (love
+        ? '<ul class="rules">' + c.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + '</ul><p class="anyshop">Any brand, from any shop you like.</p>'
+        : '<div class="shops"><span class="label">Where to buy</span><div>' +
+            c.shops.map(function (s) { return '<a target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.name) + "</a>"; }).join("") + "</div></div>") +
+      '<div class="ask">' + askButtons(askMsg, c.askName) + "</div>" +
+      (c.together ? '<details class="together"><summary>Chip in as a group gift</summary><p>Giving with others? Tell us and we\'ll put you together.</p><div class="ask">' + askButtons(chipMsg, c.askName, true) + "</div></details>" : "") +
+      pickBox(c.id, c.askName) +
+      "</div></article>";
+  }).join("");
+
+  // Filters: type and budget work together
+  var state = { type: "all", band: "all" };
+  function chipRow(el, items, key) {
+    el.innerHTML = items.map(function (b) { return '<button type="button" class="chip-btn" data-v="' + b.id + '" aria-pressed="' + (b.id === "all") + '">' + b.label + "</button>"; }).join("");
+    el.addEventListener("click", function (e) {
+      var btn = e.target.closest("button"); if (!btn) return;
+      state[key] = btn.dataset.v;
+      [].forEach.call(el.children, function (c) { c.setAttribute("aria-pressed", String(c === btn)); });
+      applyFilters();
+    });
+  }
+  function applyFilters() {
+    var shown = 0;
+    [].forEach.call(document.querySelectorAll("#grid .card"), function (c) {
+      var ok = (state.type === "all" || c.dataset.type === state.type) && (state.band === "all" || c.dataset.band === state.band);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    document.getElementById("empty").hidden = shown > 0;
+  }
+  chipRow(document.getElementById("types"), TYPES, "type");
+  chipRow(document.getElementById("chips"), BANDS, "band");
+
+  // Check several items
+  var multi = document.getElementById("multi"), tray = document.getElementById("tray");
+  function chosen() { return [].map.call(document.querySelectorAll("[data-pick]:checked"), function (i) { return i.dataset.name; }); }
+  function refreshTray() {
+    var names = chosen(), on = document.body.classList.contains("selecting");
+    tray.hidden = !on;
+    document.body.classList.toggle("has-tray", on);
+    document.getElementById("tray-count").textContent = names.length === 0 ? "Tick the items you'd like to check" : names.length + (names.length === 1 ? " item chosen" : " items chosen");
+    document.getElementById("tray-ask").innerHTML = names.length ? WHO.map(function (w) {
+      return '<a class="wa" target="_blank" rel="noopener" href="' + esc(waLink(w, listMsg(w, names))) + '">' + ICON + "Ask " + esc(w) + "</a>";
+    }).join("") : "";
+    document.getElementById("tray-clear").hidden = names.length === 0;
+  }
+  function setSelecting(on) { document.body.classList.toggle("selecting", on); refreshTray(); }
+  multi.addEventListener("click", function () { setSelecting(true); });
+  document.getElementById("tray-done").addEventListener("click", function () { setSelecting(false); });
+  document.addEventListener("change", function (e) { if (e.target.matches("[data-pick]")) refreshTray(); });
+  document.getElementById("tray-clear").addEventListener("click", function () {
+    [].forEach.call(document.querySelectorAll("[data-pick]:checked"), function (i) { i.checked = false; });
+    refreshTray();
+  });
+})();
+</script>
+</body>
+</html>
