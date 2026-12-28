@@ -260,6 +260,12 @@ footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
   document.getElementById("foot-names").textContent = S.parents;
   document.getElementById("when").textContent = "Arriving " + S.arriving;
 
+  // A photo is looked for in images/ first, then beside index.html, then the sun shows instead
+  window.regPicFail = function (img) {
+    var s = img.getAttribute("src") || "";
+    if (s.indexOf("images/") === 0) { img.setAttribute("src", s.slice(7)); } else { img.remove(); }
+  };
+
   // One list: the things we picked first, then the pick-whatever-you-love items
   var TYPES = [
     { id: "all",  label: "All" },
@@ -283,7 +289,7 @@ footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
     var love = c.type === "love";
     var src = (window.REGISTRY_IMG && window.REGISTRY_IMG[c.id]) || ("images/" + c.id + ".jpg");
     return '<article class="card' + (c.taken ? " is-taken" : "") + '" data-band="' + c.band + '" data-type="' + c.type + '">' +
-      '<div class="pic">' + GIFT + "<span>" + esc(love ? "Your choice" : c.kind) + '</span><img src="' + esc(src) + '" alt="' + esc(c.name) + '" onload="this.parentNode.classList.add(&quot;has-photo&quot;)" onerror="this.remove()"></div>' +
+      '<div class="pic">' + GIFT + "<span>" + esc(love ? "Your choice" : c.kind) + '</span><img src="' + esc(src) + '" alt="' + esc(c.name) + '" onload="this.parentNode.classList.add(&quot;has-photo&quot;)" onerror="regPicFail(this)"></div>' +
       '<div class="body"><p class="kind">' + esc(c.kind) + "</p><h3>" + esc(c.name) + "</h3>" +
       '<div class="tags">' +
         (c.taken ? '<span class="gone">' + (love ? "We have enough now" : "Already gifted") + "</span>" : "") +
