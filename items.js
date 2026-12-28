@@ -130,23 +130,27 @@ window.REGISTRY = {
       ]
     },
     {
-      id: "pail", kind: "Diaper pail", name: "Ubbi Steel Diaper Pail (Chrome)",
-      approx: 339, mostWanted: false, taken: false,
-      note: "",
+      id: "pail", kind: "Diaper pail", name: "Ubbi Steel Diaper Pail (Taupe)",
+      approx: 350, mostWanted: false, taken: false,
+      note: "1st choice: Taupe (pictured). 2nd choice: Matte Taupe. 3rd choice: Matte White.",
       shops: [
-        { name: "Babydash",      url: "https://www.babydash.com.my/brand/ubbi.html" },
-        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=Ubbi%20steel%20diaper%20pail" },
-        { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=Ubbi%20steel%20diaper%20pail" }
+        // Listed cheapest first, by the prices seen on 28 Dec 2026 (prices are not shown on the site).
+        { name: "Baby Central on Shopee", url: "https://shopee.com.my/Ubbi-Diaper-Pail-Made-of-steel-to-achieve-maximum-odor-control-Holds-up-to-55-diapers-No-special-bags-needed-i.413985465.13081486473" }, // RM350.12 after voucher; Matte Taupe, Matte White, Matte Black in stock
+        { name: "Ubbi on Lazada",         url: "https://www.lazada.com.my/ubbi/" },                                   // from RM364.67 (The Baby Place), RM399 (Jumping Baby Jacks), RM449 (First Few Years)
+        { name: "Baby & Co",              url: "https://babyandcomalaysia.com.my/products/ubbi-diaper-pail" },        // RM449
+        { name: "Babydash", small: true,  url: "https://www.babydash.com.my/brand/ubbi.html" },                       // RM339, every colour out of stock 28 Dec
+        { name: "Search Shopee",          url: "https://shopee.com.my/search?keyword=Ubbi%20steel%20diaper%20pail" }
       ]
     },
     {
       id: "pillow", kind: "Nursing pillow", name: "My Brest Friend Nursing Pillow (Original, Horizon)",
       approx: 239, mostWanted: false, taken: false,
-      note: "1st choice: Horizon (blue, pictured). 2nd choice: Flowing Fans (grey).",
+      note: "1st choice: Horizon (blue, pictured). 2nd choice: Flowing Fans (grey). Often sold out, so try the two searches first.",
       shops: [
-        { name: "Babydash",      url: "https://www.babydash.com.my/brand/my-brest-friend.html" },
-        { name: "Babyland SS2",  url: "https://babylandss2.com/products/my-brest-friend-nursing-pillow-original-horizon" },
-        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=My%20Brest%20Friend%20nursing%20pillow%20original" }
+        { name: "Search Shopee", big: true,   url: "https://shopee.com.my/search?keyword=My%20Brest%20Friend%20nursing%20pillow%20original" },
+        { name: "Search Lazada", big: true,   url: "https://www.lazada.com.my/catalog/?q=My%20Brest%20Friend%20nursing%20pillow%20original" },
+        { name: "Babydash",      small: true, url: "https://www.babydash.com.my/brand/my-brest-friend.html" },                                   // RM239, all prints out of stock 28 Dec
+        { name: "Babyland SS2",  small: true, url: "https://babylandss2.com/products/my-brest-friend-nursing-pillow-original-horizon" }        // RM269.10, Horizon sold out 28 Dec
       ]
     },
     {
@@ -154,9 +158,12 @@ window.REGISTRY = {
       approx: 119, mostWanted: false, taken: false,
       note: "",
       shops: [
-        { name: "Babydash",      url: "https://www.babydash.com.my/bbluv-star-portable-music-box-and-night-light.html" },
-        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=bbluv%20Star%20night%20light%20music%20box" },
-        { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=bbluv%20Star%20night%20light" }
+        // Listed cheapest first, by the prices seen on 28 Dec 2026 (prices are not shown on the site).
+        { name: "Ohana Baby Shop on Shopee", url: "https://shopee.com.my/Bbluv-Star-Portable-Music-Box-and-Night-Light-for-Baby-i.112222998.28009452856" }, // RM113.05, 1 left
+        { name: "bbluv Malaysia",            url: "https://bbluv.my/products/star-portable-music-box-and-night-light" },                                  // RM119, free shipping in Peninsular Malaysia
+        { name: "Babydash",                  url: "https://www.babydash.com.my/bbluv-star-portable-music-box-and-night-light.html" },                     // RM119, 1 left
+        { name: "Search Shopee",             url: "https://shopee.com.my/search?keyword=bbluv%20Star%20night%20light%20music%20box" },
+        { name: "Search Lazada",             url: "https://www.lazada.com.my/catalog/?q=bbluv%20Star%20night%20light" }
       ]
     },
     {
@@ -164,8 +171,8 @@ window.REGISTRY = {
       approx: 109, mostWanted: false, taken: false,
       note: "1st choice: Jungle Alphabet (pictured). 2nd choice: Safari Adventure. 3rd choice: Seal Friends.",
       shops: [
-        { name: "Mothercare",    url: "https://www.mothercare.com.my/products/mamas-papas-changing-mat-essential" },
-        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=Mamas%20%26%20Papas%20changing%20mat" },
+        { name: "Mothercare",    url: "https://www.mothercare.com.my/products/mamas-papas-changing-mat-essential" },   // RM109 on 28 Dec; three prints sold out, Safari Adventure and one other in stock
+        { name: "Search Shopee", url: "https://shopee.com.my/search?keyword=Mamas%20%26%20Papas%20changing%20mat" },   // a Bunny print was RM273.79 from mamaspapas48.my, not one of our prints
         { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=Mamas%20%26%20Papas%20changing%20mat" }
       ]
     },
@@ -174,8 +181,8 @@ window.REGISTRY = {
       approx: 67, mostWanted: false, taken: false,
       note: "Colour: Oat. On Shopee, choose the variation “OATTM StabilityStand”.",
       shops: [
-        { name: "Shopee",        url: "https://my.shp.ee/3psSLJzh" },
-        { name: "Search Lazada", url: "https://www.lazada.com.my/catalog/?q=CUDDLEB%20NeoSafe%20baby%20bath%20tub" }
+        { name: "CUDDLEB on Shopee", url: "https://my.shp.ee/3psSLJzh" },   // the listing Mathu picked
+        { name: "Search Lazada",     url: "https://www.lazada.com.my/catalog/?q=CUDDLEB%20NeoSafe%20baby%20bath%20tub" }
       ]
     }
   ]
