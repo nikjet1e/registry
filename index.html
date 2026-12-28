@@ -103,19 +103,16 @@ section{padding-block:34px 6px}
 .wa:hover{background:var(--sky-deep)}
 .wa svg{width:17px;height:17px;flex:none}
 .wa.soft{background:var(--paper);color:var(--sky-deep);border:1.5px solid var(--sky)}
-details.together{margin-top:8px;font-size:14.5px}
-details.together summary{cursor:pointer;color:#4C6332;font-weight:700;padding:6px 0}
-details.together p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .pick{display:none;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--sun-wash);font-weight:700;font-size:14.5px;cursor:pointer}
 .pick input{width:20px;height:20px;accent-color:var(--sky)}
 body.selecting .pick{display:flex}
-body.selecting main .ask,body.selecting main details.together{display:none}
+body.selecting main .ask{display:none}
 
 /* Taken */
 .is-taken{opacity:.62}
 .is-taken .pic img{filter:grayscale(1)}
 .gone{display:inline-block;background:var(--gone);color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
-.is-taken .ask,.is-taken details.together,.is-taken .pick,.is-taken .shops{display:none!important}
+.is-taken .ask,.is-taken .pick,.is-taken .shops{display:none!important}
 
 .empty{text-align:center;color:var(--muted);padding:18px 0}
 
@@ -244,7 +241,6 @@ footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
     return "https://wa.me/" + n + "?text=" + encodeURIComponent(text);
   }
   function askMsg(who, name) { return "Hi " + who + "! I'd like to get \"" + name + "\" from your baby registry. Has anyone bought it yet?"; }
-  function chipMsg(who, name) { return "Hi " + who + "! I'd like to chip in towards \"" + name + "\" from your baby registry. Is it still open?"; }
   function listMsg(who, names) { return "Hi " + who + "! I'm looking at these from your baby registry:\n" + names.map(function (n) { return "• " + n; }).join("\n") + "\nHave any of them been bought yet?"; }
   function askButtons(fn, name, soft) {
     return WHO.map(function (w) {
@@ -274,7 +270,7 @@ footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
   ];
   var list = R.products.map(function (p) {
     return { type: "ours", id: p.id, kind: p.kind, name: p.name, askName: p.name, band: band(p), taken: p.taken,
-             mostWanted: p.mostWanted, note: p.note, shops: p.shops, together: p.approx > S.groupGiftAbove };
+             mostWanted: p.mostWanted, note: p.note, shops: p.shops, together: p.approx >= (S.groupGiftFrom != null ? S.groupGiftFrom : 500) };
   });
   R.open.forEach(function (g) {
     var clothes = g.id.indexOf("clothes") === 0, short = g.title.replace(/^Baby clothes:\s*/, "");
@@ -305,7 +301,6 @@ footer .hand{font:400 54px/.9 var(--hand);color:var(--sky);margin:0 0 6px}
         : '<div class="shops"><span class="label">Where to buy</span><div>' +
             c.shops.map(function (s) { return '<a target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.name) + "</a>"; }).join("") + "</div></div>") +
       '<div class="ask">' + askButtons(askMsg, c.askName) + "</div>" +
-      (c.together ? '<details class="together"><summary>Chip in as a group gift</summary><p>Giving with others? Tell us and we\'ll put you together.</p><div class="ask">' + askButtons(chipMsg, c.askName, true) + "</div></details>" : "") +
       pickBox(c.id, c.askName) +
       "</div></article>";
   }).join("");
