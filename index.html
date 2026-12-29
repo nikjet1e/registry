@@ -89,6 +89,10 @@ section{padding-block:34px 6px}
 .tag-pill.group-ok{background:var(--leaf-wash);color:#4C6332}
 .tag-pill.love{background:var(--sun-wash);color:var(--sun-deep);font-weight:700}
 .tag-pill.ours{background:var(--sky);color:#fff;font-weight:700}
+.tag-pill.test{background:var(--leaf);color:#fff;font-weight:700}
+.shops .grid2 .got{display:flex;align-items:center;justify-content:center;text-align:center;height:48px;min-width:0;padding:4px 8px;font-size:14px;line-height:1.2;border-radius:12px;border:1.5px dashed var(--line);color:var(--muted);text-decoration:line-through}
+.shops .grid2 .got.lone{grid-column:1/-1}
+.shops .grid2.brands a,.shops .grid2.brands .got{height:auto;min-height:48px;padding:6px 8px}
 .card .rules{margin:0}
 .anyshop{margin:auto 0 0;color:var(--muted);font-size:14px}
 .want{color:var(--sun-deep);font-weight:700}
@@ -123,12 +127,13 @@ body.selecting main .ask{display:none}
 /* The photo turns grey under a pale wash and the text fades, but the stamp stays crisp */
 .is-taken .pic img{filter:grayscale(1)}
 .is-taken .pic::after{content:"";position:absolute;inset:0;background:rgba(253,251,243,.6);z-index:1}
-.is-taken .body{opacity:.55}
+/* A taken card fades, but its shop links stay clear and usable for whoever is buying it */
+.is-taken .body > *:not(.shops){opacity:.55}
 .is-taken .gone{display:none}
 .pic .stamp{position:absolute;z-index:2;left:50%;top:50%;width:87%;max-width:340px;transform:translate(-50%,-50%) rotate(-9deg);pointer-events:none}
 .pic .stamp svg{display:block;width:100%;height:auto;opacity:1;margin:0;overflow:visible}
 .gone{display:inline-block;background:var(--gone);color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
-.is-taken .ask,.is-taken .pick,.is-taken .shops{display:none!important}
+.is-taken .ask,.is-taken .pick{display:none!important}
 
 .empty{text-align:center;color:var(--muted);padding:18px 0}
 
@@ -300,25 +305,38 @@ main{overflow-x:clip}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.card::before,.card::after,.note::before{animation:none!important}}
 
-/* A few things that fly over the cards now and then. They never block taps and only one or two are on screen at a time. */
+/* Things that fly over the cards now and then. Each comes round on its own clock, so one or two are on screen at a time. */
 .foreground{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;transition:opacity .6s ease}
 body.in-dawn .foreground{opacity:0}
 .fg{position:absolute;will-change:transform}
-.f-balloon,.f-plane,.f-paper{filter:drop-shadow(0 7px 6px rgba(47,69,88,.2))}
+.f-balloon,.f-plane,.f-paper,.f-pair{filter:drop-shadow(0 7px 6px rgba(47,69,88,.2))}
 /* While each one waits for its first pass it must sit at its off-screen starting point, not at the screen edge */
 .foreground .fg{animation-fill-mode:backwards}
 .fg svg{display:block;width:100%}
-.f-birds{left:0;top:30%;width:80px;height:40px;animation:passR 38s linear infinite;animation-delay:2s}
+.f-birds{left:0;top:30%;width:80px;height:40px;animation:passR 42s linear infinite;animation-delay:4s}
 .f-birds .bird{position:absolute}
-.f-balloon{left:74%;top:0;width:clamp(34px,7vw,56px);animation:riseUp 52s linear infinite;animation-delay:9s}
-.f-balloon svg{animation:floaty 5s ease-in-out infinite}
-.f-plane{left:0;top:58%;width:clamp(84px,18vw,150px);animation:passL 47s linear infinite;animation-delay:21s}
+.f-plane{left:0;top:58%;width:clamp(84px,18vw,150px);animation:passL 54s linear infinite;animation-delay:18s}
 .f-plane svg{transform:scaleX(-1)}
-.f-paper{left:0;top:16%;width:clamp(48px,10vw,80px);animation:passGlide 41s linear infinite;animation-delay:31s}
-@keyframes passR{0%{transform:translate(-140px,0)}12%{transform:translate(30vw,-22px)}24%{transform:translate(64vw,10px)}36%,100%{transform:translate(calc(100vw + 140px),-16px)}}
-@keyframes passL{0%{transform:translate(calc(100vw + 200px),0)}30%,100%{transform:translate(-260px,-34px)}}
-@keyframes riseUp{0%{transform:translate(0,calc(100vh + 110px))}22%{transform:translate(-26px,48vh)}44%,100%{transform:translate(8px,-170px)}}
-@keyframes passGlide{0%{transform:translate(-80px,30px) rotate(-8deg)}11%{transform:translate(32vw,-10px) rotate(8deg)}22%{transform:translate(66vw,36px) rotate(-10deg)}33%,100%{transform:translate(calc(100vw + 90px),0) rotate(4deg)}}
+.f-paper{left:0;top:16%;width:clamp(48px,10vw,80px);animation:passGlide 50s linear infinite;animation-delay:36s}
+/* Hot air balloon, with a small burner flame under the envelope */
+.f-balloon{left:76%;top:0;width:clamp(44px,10vw,64px);animation:riseUp 60s linear infinite;animation-delay:26s}
+.f-balloon .sway{position:relative;animation:floaty 5s ease-in-out infinite}
+.f-balloon .burner{position:absolute;left:50%;bottom:19%;width:13%;margin-left:-6.5%;overflow:visible;transform-origin:50% 100%;transition:transform .26s cubic-bezier(.3,1.5,.5,1)}
+.f-balloon .burner path{transform-box:fill-box;transform-origin:50% 100%;animation:flick .13s ease-in-out infinite alternate}
+.f-balloon .burner .b2{animation-duration:.09s}
+/* A pair of party balloons on strings */
+.f-pair{left:14%;top:0;width:110px;height:128px;animation:riseP 60s linear infinite;animation-delay:9s}
+.f-pair .sway{position:absolute;inset:0;animation:floaty 6s ease-in-out infinite}
+.f-pair .pb{position:absolute;left:35px;bottom:0;width:40px;transform-origin:50% 100%;transition:transform .5s ease}
+.f-pair .pb.l{transform:rotate(-15deg);color:var(--pa,#F7BE4F)}
+.f-pair .pb.r{transform:rotate(13deg) scale(.92);color:var(--pb,#6C9CCB)}
+.f-pair .pb.solo{transform:rotate(0deg)}
+.f-pair .hit{position:absolute;left:0;top:0;width:100%;height:38%}
+@keyframes passR{0%{transform:translate(-140px,0)}11%{transform:translate(30vw,-22px)}23%{transform:translate(64vw,10px)}34%,100%{transform:translate(calc(100vw + 140px),-16px)}}
+@keyframes passL{0%{transform:translate(calc(100vw + 200px),0)}27%,100%{transform:translate(-260px,-34px)}}
+@keyframes riseUp{0%{transform:translate(0,calc(100vh + 20px))}18%{transform:translate(-26px,calc(50vh - 80px))}36%,100%{transform:translate(8px,-180px)}}
+@keyframes passGlide{0%{transform:translate(-140px,30px) rotate(-8deg)}10%{transform:translate(32vw,-10px) rotate(8deg)}19%{transform:translate(66vw,36px) rotate(-10deg)}29%,100%{transform:translate(calc(100vw + 90px),0) rotate(4deg)}}
+@keyframes riseP{0%{transform:translate(0,calc(100vh + 20px))}16%{transform:translate(-18px,calc(50vh - 70px))}32%,100%{transform:translate(10px,-160px)}}
 @media (prefers-reduced-motion:reduce){.foreground{display:none}}
 
 /* ===== Tap to pop: the things flying over the cards can be tapped away, and come back on their next pass ===== */
@@ -335,6 +353,9 @@ body.in-dawn .foreground{opacity:0}
 .fg .flame path{transform-origin:0 50%;animation:flick .09s ease-in-out infinite alternate}
 .fg .flame .f2{animation-duration:.06s}
 @keyframes flick{from{transform:scale(.9,.88)}to{transform:scale(1.06,1.1)}}
+.popped .pop{pointer-events:none}
+.f-balloon.burn .sway > svg:first-child{filter:drop-shadow(0 0 5px rgba(255,170,60,.7))}
+.f-balloon.burn .burner{transform:scale(1.45,1.9)}
 
 </style>
 </head>
@@ -375,6 +396,7 @@ body.in-dawn .foreground{opacity:0}
     <path d="M22 2L42 26 22 56 2 26z" fill="#F08A4B"/><path d="M22 2v54M2 26h40" stroke="#fff" stroke-width="1.4" opacity=".7"/>
     <path d="M22 56c8 6-8 12 0 18s-8 12 0 20" fill="none" stroke="#6C9CCB" stroke-width="1.6" stroke-linecap="round"/>
   </symbol>
+  <radialGradient id="bub-g" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#CFE3F5" stop-opacity=".3"/><stop offset="1" stop-color="#8FB4D6" stop-opacity=".55"/></radialGradient>
   <symbol id="cloud" viewBox="0 0 200 90">
     <path d="M36 78 a26 26 0 0 1 4-52 a34 34 0 0 1 64-10 a28 28 0 0 1 48 16 a24 24 0 0 1 8 46 z"/>
   </symbol>
@@ -424,9 +446,10 @@ body.in-dawn .foreground{opacity:0}
 
 <div class="foreground" aria-hidden="true">
   <div class="fg f-birds"><span class="bird" style="left:26px;top:0;width:26px;--fd:.42s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:0;top:16px;width:20px;--fd:.47s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span><span class="bird" style="left:56px;top:18px;width:20px;--fd:.5s"><svg class="wing wl" viewBox="0 0 30 16"><path d="M15 10 Q8 2 1 8"/></svg><svg class="wing wr" viewBox="0 0 30 16"><path d="M15 10 Q22 2 29 8"/></svg></span></div>
-  <div class="fg f-balloon"><svg viewBox="0 0 60 90"><use href="#balloon"/></svg></div>
+  <div class="fg f-balloon"><div class="sway"><svg viewBox="0 0 60 90"><use href="#balloon"/></svg><svg class="burner" viewBox="0 0 12 20"><path d="M6 0C9 6 12 10 12 14a6 6 0 0 1-12 0C0 10 3 6 6 0z" fill="#F08A4B"/><path class="b2" d="M6 7c2 3 3.4 5 3.4 7.4a3.4 3.4 0 0 1-6.8 0C2.6 12 4 10 6 7z" fill="#FFD875"/></svg></div></div>
   <div class="fg f-plane"><svg viewBox="0 0 156 36"><use href="#plane"/></svg></div>
   <div class="fg f-paper"><svg viewBox="0 0 40 30"><use href="#paper"/></svg></div>
+  <div class="fg f-pair"><div class="sway"><span class="pb l"><svg viewBox="0 0 40 128"><path d="M20 49C27 72 13 96 20 128" fill="none" stroke="#9AA7B4" stroke-width="1.2" stroke-linecap="round"/><path d="M20 43l-4 6.5h8z" fill="currentColor"/><ellipse cx="20" cy="23" rx="17" ry="21.5" fill="currentColor"/><path d="M10.5 16a11 13 0 0 1 7.5-9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity=".8"/></svg><i class="hit"></i></span><span class="pb r"><svg viewBox="0 0 40 128"><path d="M20 49C27 72 13 96 20 128" fill="none" stroke="#9AA7B4" stroke-width="1.2" stroke-linecap="round"/><path d="M20 43l-4 6.5h8z" fill="currentColor"/><ellipse cx="20" cy="23" rx="17" ry="21.5" fill="currentColor"/><path d="M10.5 16a11 13 0 0 1 7.5-9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity=".8"/></svg><i class="hit"></i></span></div></div>
 </div>
 
 <header class="dawn" id="dawn">
@@ -492,7 +515,7 @@ body.in-dawn .foreground{opacity:0}
   <section class="wrap" id="list-sec">
     <div class="sec-head">
       <h2>Gift ideas</h2>
-      <p>Some we've picked ourselves. For the rest, pick whatever you love.</p>
+      <p>Some we've picked ourselves. For others, pick whatever you love. And a few are brands we'd like to test.</p>
     </div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>Nothing matches both filters. Try another combination above.</p>
@@ -594,11 +617,12 @@ body.in-dawn .foreground{opacity:0}
     }).join("") + "</div></div>";
   }
 
-  // One list: the things we picked first, then the pick-whatever-you-love items
+  // One list: the things we picked first, then the pick-whatever-you-love items, then the brands to test
   var TYPES = [
     { id: "all",  label: "All" },
     { id: "ours", label: "Picked by us" },
-    { id: "love", label: "Pick whatever you love" }
+    { id: "love", label: "Pick whatever you love" },
+    { id: "test", label: "Help us test" }
   ];
   var list = R.products.map(function (p) {
     return { type: "ours", id: p.id, kind: p.kind, name: p.name, askName: p.name, band: band(p), taken: p.taken,
@@ -611,17 +635,32 @@ body.in-dawn .foreground{opacity:0}
                   band: "low", taken: it.taken, note: it.detail, want: it.want, rules: g.rules });
     });
   });
+  // Help us test: everyday things in a few brands, so we can find what suits him before buying in bulk
+  (R.testers || []).forEach(function (t) {
+    var left = t.brands.filter(function (b) { return !b.taken; });
+    list.push({ type: "test", id: t.id, kind: "Help us test", name: t.name, askName: t.name + " (to test)", band: "low",
+                taken: t.taken || !left.length, note: t.note, want: t.want, rules: t.rules, brands: t.brands });
+  });
   list.sort(function (a, b) { return (a.taken ? 1 : 0) - (b.taken ? 1 : 0); });
 
+  // Brands on a "Help us test" card: each one opens a search, and a brand someone has already bought is crossed out
+  function brandsHtml(brands) {
+    return '<div class="shops"><span class="label">Any one of these brands</span><div class="grid2 brands">' + brands.map(function (b, i) {
+      var lone = brands.length % 2 && i === brands.length - 1 ? " lone" : "";
+      return b.taken ? '<span class="got' + lone + '">' + esc(b.name) + "</span>"
+                     : '<a class="is-search' + lone + '" target="_blank" rel="noopener" href="https://shopee.com.my/search?keyword=' + encodeURIComponent(b.find || b.name) + '">' + esc(b.name) + "</a>";
+    }).join("") + "</div></div>";
+  }
+
   document.getElementById("grid").innerHTML = list.map(function (c) {
-    var love = c.type === "love";
+    var love = c.type === "love", test = c.type === "test";
     var src = (window.REGISTRY_IMG && window.REGISTRY_IMG[c.id]) || ("images/" + c.id + ".jpg");
     return '<article class="card' + (c.taken ? " is-taken" : "") + '" data-band="' + c.band + '" data-type="' + c.type + '">' +
-      '<div class="pic">' + GIFT + "<span>" + esc(love ? "Your choice" : c.kind) + '</span><img src="' + esc(src) + '" alt="' + esc(c.name) + '" onload="this.parentNode.classList.add(&quot;has-photo&quot;)" onerror="regPicFail(this)">' + (c.taken ? STAMP : "") + "</div>" +
+      '<div class="pic">' + GIFT + "<span>" + esc(love ? "Your choice" : test ? "Help us test" : c.kind) + '</span><img src="' + esc(src) + '" alt="' + esc(c.name) + '" onload="this.parentNode.classList.add(&quot;has-photo&quot;)" onerror="regPicFail(this)">' + (c.taken ? STAMP : "") + "</div>" +
       '<div class="body"><p class="kind">' + esc(c.kind) + "</p><h3>" + esc(c.name) + "</h3>" +
       '<div class="tags">' +
-        (c.taken ? '<span class="gone">' + (love ? "We have enough now" : "Already gifted") + "</span>" : "") +
-        (love ? '<span class="tag-pill love">Pick whatever you love</span>' : '<span class="tag-pill ours">Picked by us</span>') +
+        (c.taken ? '<span class="gone">' + (love || test ? "We have enough now" : "Already gifted") + "</span>" : "") +
+        (love ? '<span class="tag-pill love">Pick whatever you love</span>' : test ? '<span class="tag-pill test">Help us test</span>' : '<span class="tag-pill ours">Picked by us</span>') +
         (c.mostWanted && !c.taken ? '<span class="tag-pill star">Most wanted</span>' : "") +
         '<span class="tag-pill">' + bandLabel(c.band) + "</span>" +
         (c.together && !c.taken ? '<span class="tag-pill group-ok">Good for a group gift</span>' : "") +
@@ -630,6 +669,8 @@ body.in-dawn .foreground{opacity:0}
       (c.want ? '<p class="pnote want">We\'d love ' + esc(c.want) + "</p>" : "") +
       (love
         ? '<ul class="rules">' + c.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + '</ul><p class="anyshop">Any brand, from any shop you like.</p>'
+        : test
+        ? '<ul class="rules">' + c.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>" + brandsHtml(c.brands)
         : shopsHtml(c.shops)) +
       '<div class="ask">' + askButtons(askMsg, c.askName) + "</div>" +
       pickBox(c.id, c.askName) +
@@ -834,10 +875,11 @@ body.in-dawn .foreground{opacity:0}
   }
 })();
 
-/* Tap play, test version:
+/* Tap play on the things that fly over the cards:
    - bird: pops; the rest of the flock triples its speed each time one is popped (3x, then 9x)
-   - balloon: deflates and whizzes round in loops, faster and faster, until it leaves the screen
-   - plane: rocket flames out the back, rocket trail out the back, speed doubles about every eighth of a second until off screen
+   - hot air balloon: the burner flame flares up and the balloon shoots off the top of the page
+   - party balloons: a tapped one deflates and whizzes round in loops until it leaves the screen; the one left behind rises faster
+   - plane: rocket trail out the back, speed doubles about every eighth of a second until off screen
    - paper plane: crumples into a ball of paper and drops off the bottom of the screen under gravity
    Everything returns to normal on its next pass. */
 (function () {
@@ -852,12 +894,13 @@ body.in-dawn .foreground{opacity:0}
     if (size) { d.style.width = d.style.height = size + "px"; d.style.margin = -size / 2 + "px 0 0 " + -size / 2 + "px"; }
     document.body.appendChild(d); return d;
   }
-  function burst(x, y) {
+  function burst(x, y, colours) {
+    colours = colours || COLOURS;
     var ring = document.createElement("i"); ring.className = "pop-ring"; document.body.appendChild(ring);
     ring.animate([{ transform: "translate(" + x + "px," + y + "px) scale(.3)", opacity: 0.9 }, { transform: "translate(" + x + "px," + y + "px) scale(1.7)", opacity: 0 }],
                  { duration: 380, easing: "ease-out" }).onfinish = function () { ring.remove(); };
     for (var i = 0; i < 9; i++) (function (i) {
-      var a = (Math.PI * 2 * i) / 9 + Math.random() * 0.5, d = 34 + Math.random() * 34, bit = dot(x, y, COLOURS[i % COLOURS.length]);
+      var a = (Math.PI * 2 * i) / 9 + Math.random() * 0.5, d = 34 + Math.random() * 34, bit = dot(x, y, colours[i % colours.length]);
       bit.animate([{ transform: "translate(" + x + "px," + y + "px) scale(1)", opacity: 1 },
                    { transform: "translate(" + (x + Math.cos(a) * d) + "px," + (y + Math.sin(a) * d + 14) + "px) scale(.2)", opacity: 0 }],
                   { duration: 480 + Math.random() * 220, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = function () { bit.remove(); };
@@ -951,35 +994,75 @@ body.in-dawn .foreground{opacity:0}
     onLap(paper, function () { show(paper); });
   }
 
-  /* ---------- Balloon: deflates and whizzes off in loops ---------- */
+  /* ---------- Hot air balloon: the burner flares and it shoots up off the top of the page ---------- */
   var balloon = fg.querySelector(".f-balloon");
   if (balloon) {
+    var burning = false;
+    var cool = function () { var f = flight(balloon); if (f) f.updatePlaybackRate(1); burning = false; balloon.classList.remove("burn"); };
     tap(balloon, function () {
-      if (balloon._hidden) return;
-      var r = balloon.getBoundingClientRect(), w = r.width, h = r.height;
-      var ghost = document.createElement("div");
-      ghost.className = "whizz"; ghost.innerHTML = balloon.innerHTML;
-      ghost.style.cssText = "position:fixed;left:0;top:0;width:" + w + "px;margin:" + -h / 2 + "px 0 0 " + -w / 2 + "px;z-index:6;pointer-events:none;will-change:transform";
-      document.body.appendChild(ghost); hide(balloon);
-      var x = r.left + w / 2, y = r.top + h / 2;
-      var dir = -Math.PI / 2 + (Math.random() - 0.5),           // sets off roughly upwards, like a let-go balloon
-          turn = (Math.random() < 0.5 ? -1 : 1) * (5 + Math.random() * 3),   // radians per second: tight loops
-          speed = 170, size = 1, last = performance.now(), t0 = last, n = 0, wob = Math.random() * 6;
+      var f = flight(balloon); if (!f || burning) return;
+      burning = true; balloon.classList.add("burn");            // the flame grows first, then the lift kicks in
+      var t0 = performance.now(), n = 0;
       (function step(now) {
-        var dt = Math.min(0.04, (now - last) / 1000), t = (now - t0) / 1000; last = now;
-        speed *= Math.pow(4.4, dt);                              // keeps accelerating as the air rushes out
-        var ease = Math.max(0, 1 - t / 1.5);                     // loops open out, then it shoots off in a straight line
-        dir += (turn * ease + Math.sin(t * 9 + wob) * 2.2 * ease) * dt;
-        x += Math.cos(dir) * speed * dt; y += Math.sin(dir) * speed * dt;
-        size = Math.max(0.4, size - dt * 0.24);                  // shrinks as it empties
-        var squish = 1 + Math.sin(t * 38) * 0.07;
-        ghost.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (dir + Math.PI / 2) + "rad) scale(" + size * squish + "," + size / squish + ")";
-        if (++n % 2 === 0) puff(x - Math.cos(dir) * h * 0.45 * size, y - Math.sin(dir) * h * 0.45 * size, "#FFFFFF");
-        if (t > 6 || x < -80 || x > innerWidth + 80 || y < -80 || y > innerHeight + 80) { ghost.remove(); return; }
+        if (!burning) return;
+        var r = balloon.getBoundingClientRect(), t = now - t0;
+        if (offScreen(r)) { cool(); return; }
+        f.playbackRate = t < 180 ? 1 : Math.min(140, Math.pow(2, (t - 180) / 150));   // speed doubles about seven times a second
+        if (++n % 4 === 0 && t > 180) puff(r.left + r.width * (0.35 + Math.random() * 0.3), r.bottom + 4, "#FFE9B8");   // warm air left behind
         requestAnimationFrame(step);
-      })(last);
+      })(t0);
     });
-    onLap(balloon, function () { show(balloon); });
+    onLap(balloon, cool);
+  }
+
+  /* ---------- Party balloons: a tapped one deflates and whizzes off in loops; the other rises faster until it goes too ---------- */
+  function whizzOff(x, y, w, colour) {
+    var ghost = document.createElement("div"), h = w * 1.3;
+    ghost.className = "whizz";
+    ghost.innerHTML = '<svg viewBox="0 0 40 52"><path d="M20 43l-4 6.5h8z" fill="' + colour + '"/><ellipse cx="20" cy="23" rx="17" ry="21.5" fill="' + colour + '"/>' +
+                      '<path d="M10.5 16a11 13 0 0 1 7.5-9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity=".8"/></svg>';
+    ghost.style.cssText = "position:fixed;left:0;top:0;width:" + w + "px;margin:" + -h / 2 + "px 0 0 " + -w / 2 + "px;z-index:6;pointer-events:none;will-change:transform";
+    document.body.appendChild(ghost);
+    var dir = -Math.PI / 2 + (Math.random() - 0.5),           // sets off roughly upwards, like a let-go balloon
+        turn = (Math.random() < 0.5 ? -1 : 1) * (5 + Math.random() * 3),   // radians per second: tight loops
+        speed = 170, size = 1, last = performance.now(), t0 = last, n = 0, wob = Math.random() * 6;
+    (function step(now) {
+      var dt = Math.min(0.04, (now - last) / 1000), t = (now - t0) / 1000; last = now;
+      speed *= Math.pow(4.4, dt);                              // keeps accelerating as the air rushes out
+      var ease = Math.max(0, 1 - t / 1.5);                     // loops open out, then it shoots off in a straight line
+      dir += (turn * ease + Math.sin(t * 9 + wob) * 2.2 * ease) * dt;
+      x += Math.cos(dir) * speed * dt; y += Math.sin(dir) * speed * dt;
+      size = Math.max(0.4, size - dt * 0.24);                  // shrinks as it empties
+      var squish = 1 + Math.sin(t * 38) * 0.07;
+      ghost.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (dir + Math.PI / 2) + "rad) scale(" + size * squish + "," + size / squish + ")";
+      if (++n % 2 === 0) puff(x - Math.cos(dir) * h * 0.45 * size, y - Math.sin(dir) * h * 0.45 * size, "#FFFFFF");
+      if (t > 6 || x < -80 || x > innerWidth + 80 || y < -80 || y > innerHeight + 80) { ghost.remove(); return; }
+      requestAnimationFrame(step);
+    })(last);
+  }
+  var pair = fg.querySelector(".f-pair");
+  if (pair) {
+    var pbs = [].slice.call(pair.querySelectorAll(".pb")), lapNo = 0;
+    var SETS = [["#F7BE4F", "#6C9CCB"], ["#8FB573", "#F08A4B"], ["#6C9CCB", "#F4A92B"], ["#F08A4B", "#F7BE4F"]], SPOTS = ["14%", "56%", "28%", "8%"];
+    pbs.forEach(function (pb) {
+      var hit = pb.querySelector(".hit");
+      tap(hit, function () {
+        if (pb._hidden) return;
+        var r = hit.getBoundingClientRect();
+        whizzOff(r.left + r.width / 2, r.top + r.height / 2, pb.offsetWidth, getComputedStyle(pb).color);
+        hide(pb);
+        var left = pbs.filter(function (o) { return !o._hidden; });
+        left.forEach(function (o) { o.classList.add("solo"); });           // the one that is left hangs straight
+        var f = flight(pair); if (f) f.updatePlaybackRate(left.length ? 1.8 : 1);   // and, carrying less, rises faster
+      });
+    });
+    onLap(pair, function () {
+      pbs.forEach(function (o) { show(o); o.classList.remove("solo"); });
+      var f = flight(pair); if (f) f.updatePlaybackRate(1);
+      lapNo++;                                                             // new colours and a new spot each time round
+      pair.style.setProperty("--pa", SETS[lapNo % SETS.length][0]); pair.style.setProperty("--pb", SETS[lapNo % SETS.length][1]);
+      pair.style.left = SPOTS[lapNo % SPOTS.length];
+    });
   }
 })();
 

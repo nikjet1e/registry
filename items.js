@@ -9,6 +9,10 @@
    • To change a shop link:       edit the url inside shops: [...]
                                   Shops show in the order listed. A name starting
                                   with "Search" shows as a small button underneath.
+   • "Help us test" cards:        each lists a few brands. When a guest has bought
+                                  one brand, change that brand's  taken: false  to  true
+                                  and it is crossed out. When every brand is taken,
+                                  the whole card is stamped TAKEN.
    • Product photos:              drop a file named <id>.jpg into the images
                                   folder (for example images/bouncer.jpg)
 
@@ -31,6 +35,83 @@ window.REGISTRY = {
     // The "Good for a group gift" tag shows on products priced at or above this (RM).
     groupGiftFrom: 500
   },
+
+  /* ---------- Help us test (a few brands each, small packs) ----------
+     name   what the card is called
+     rules  the short reminders shown as green pills
+     brands the brands to choose from; "find" is what the Shopee search looks for */
+  testers: [
+    {
+      id: "test-diapers", name: "Diapers, size S", want: "", taken: false,
+      note: "We'd like to try a few brands before buying in bulk.\nTell us which brand you're getting and we'll cross it off.",
+      rules: ["Size S or bigger", "No newborn size, please", "One pack is plenty"],
+      brands: [
+        { name: "Merries",                        find: "Merries tape diaper S",             taken: false },
+        { name: "Applecrumby AirPlus",            find: "Applecrumby AirPlus tape diaper S", taken: false },
+        { name: "Huggies AirSoft or Naturemade",  find: "Huggies AirSoft tape diaper S",     taken: false },
+        { name: "MamyPoko Air Fit",               find: "MamyPoko Air Fit tape S",           taken: false },
+        { name: "Drypers Touch",                  find: "Drypers Touch S",                   taken: false }
+      ]
+    },
+    {
+      id: "test-wipes", name: "Wet wipes", want: "", taken: false,
+      note: "Tell us which brand you're getting and we'll cross it off.",
+      rules: ["A single pack or a 3-pack", "Fragrance-free"],
+      brands: [
+        { name: "WaterWipes",                find: "WaterWipes baby wipes",              taken: false },
+        { name: "Pigeon 100% Pure Water",    find: "Pigeon 100% pure water baby wipes",  taken: false },
+        { name: "Huggies Pure Clean",        find: "Huggies Pure Clean baby wipes",      taken: false }
+      ]
+    },
+    {
+      id: "test-rash-cream", name: "Diaper rash cream", want: "", taken: false,
+      note: "Tell us which one you're getting and we'll cross it off.",
+      rules: ["The smallest tube is perfect"],
+      brands: [
+        { name: "Bepanthen Baby Ointment",          find: "Bepanthen baby ointment",       taken: false },
+        { name: "Mustela Vitamin Barrier Cream",    find: "Mustela Vitamin Barrier Cream", taken: false }
+      ]
+    },
+    {
+      id: "test-wash", name: "Baby wash", want: "", taken: false,
+      note: "Tell us which one you're getting and we'll cross it off.",
+      rules: ["The smallest bottle is perfect"],
+      brands: [
+        { name: "Cetaphil Baby Gentle Wash & Shampoo", find: "Cetaphil Baby Gentle Wash Shampoo", taken: false },
+        { name: "QV Baby Gentle Wash",                 find: "QV Baby Gentle Wash",               taken: false },
+        { name: "Mustela Gentle Cleansing Gel",        find: "Mustela Gentle Cleansing Gel",      taken: false }
+      ]
+    },
+    {
+      id: "test-moisturiser", name: "Baby moisturiser", want: "", taken: false,
+      note: "Tell us which one you're getting and we'll cross it off.",
+      rules: ["One tub or bottle"],
+      brands: [
+        { name: "QV Baby Moisturising Cream",   find: "QV Baby Moisturising Cream",             taken: false },
+        { name: "Cetaphil Baby Daily Lotion",   find: "Cetaphil Baby Daily Lotion",             taken: false },
+        { name: "Aveeno Baby Dermexa Cream",    find: "Aveeno Baby Dermexa Moisturising Cream", taken: false }
+      ]
+    },
+    {
+      id: "test-bottles", name: "Feeding bottles", want: "", taken: false,
+      note: "Just one bottle of each, so we can see which he likes.\nTell us which one you're getting and we'll cross it off.",
+      rules: ["One bottle only", "Smallest size"],
+      brands: [
+        { name: "Pigeon SofTouch",             find: "Pigeon SofTouch PPSU 160ml",          taken: false },
+        { name: "Dr. Brown's Options+ Narrow", find: "Dr Brown's Options+ Narrow bottle",   taken: false }
+      ]
+    },
+    {
+      id: "test-detergent", name: "Baby laundry detergent", want: "", taken: false,
+      note: "Tell us which one you're getting and we'll cross it off.",
+      rules: ["One bottle"],
+      brands: [
+        { name: "K-Mom Naturefree", find: "K-Mom baby laundry detergent",     taken: false },
+        { name: "Pureen A-B-D",     find: "Pureen ABD liquid detergent baby", taken: false },
+        { name: "Pigeon",           find: "Pigeon baby laundry detergent",    taken: false }
+      ]
+    }
+  ],
 
   /* ---------- Pick whatever you love (no brands, no links) ---------- */
   open: [
@@ -142,6 +223,19 @@ window.REGISTRY = {
         { name: "Baby & Co",              url: "https://babyandcomalaysia.com.my/products/ubbi-diaper-pail" },        // RM449
         { name: "Babydash", small: true,  url: "https://www.babydash.com.my/brand/ubbi.html" },                       // RM339, every colour out of stock 28 Dec
         { name: "Search Shopee",          url: "https://shopee.com.my/search?keyword=Ubbi%20steel%20diaper%20pail" }
+      ]
+    },
+    {
+      id: "milk-cooler", kind: "Breast milk cooler", name: "eufy Portable Breast Milk Cooler E10",
+      approx: 314, mostWanted: false, taken: false,
+      note: "",
+      shops: [
+        // Listed cheapest first, by the prices seen on 29 Dec 2026 (prices are not shown on the site).
+        { name: "eufy on Shopee",  url: "https://my.shp.ee/LByRTuwF" },                                             // RM313.60 (8% off)
+        { name: "Alpro Pharmacy",  url: "https://alpropharmacy.com.my/products/eufy-e10-milk-cooler-preserving-vital-nutrients-up-to-12-hours" }, // RM342 (was RM399), 1 left on 29 Dec
+        { name: "Anker on Lazada", url: "https://s.lazada.com.my/s.ZztkdN?t=p-iGMNK1K-s2GLm17I" },                  // RM379.05, Anker LazMall flagship store
+        { name: "Search Shopee",   url: "https://shopee.com.my/search?keyword=eufy%20portable%20breast%20milk%20cooler%20E10" },
+        { name: "Brother Bear", small: true, url: "https://www.brotherbear.com.my/product/eufy-milk-cooler-e10" }   // RM399, sold out on 29 Dec: move up above "Search Shopee" when back in stock
       ]
     },
     {
