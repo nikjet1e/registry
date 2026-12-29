@@ -86,7 +86,7 @@ window.REGISTRY = {
     },
     {
       id: "monitor", kind: "Video monitor", name: "eufy Baby Monitor E21",
-      approx: 999, mostWanted: false, taken: false,
+      approx: 999, mostWanted: false, taken: true,
       note: "Often sold out, so try the two searches first.",
       shops: [
         // big: true makes a Search link a full-width row; small: true makes a shop a small button underneath.
