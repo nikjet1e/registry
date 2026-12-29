@@ -305,6 +305,8 @@ main{overflow-x:clip}
 body.in-dawn .foreground{opacity:0}
 .fg{position:absolute;will-change:transform}
 .f-balloon,.f-plane,.f-paper{filter:drop-shadow(0 7px 6px rgba(47,69,88,.2))}
+/* While each one waits for its first pass it must sit at its off-screen starting point, not at the screen edge */
+.foreground .fg{animation-fill-mode:backwards}
 .fg svg{display:block;width:100%}
 .f-birds{left:0;top:30%;width:80px;height:40px;animation:passR 38s linear infinite;animation-delay:2s}
 .f-birds .bird{position:absolute}
