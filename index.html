@@ -312,7 +312,7 @@ body.in-dawn .foreground{opacity:0}
 .f-balloon svg{animation:floaty 5s ease-in-out infinite}
 .f-plane{left:0;top:58%;width:clamp(84px,18vw,150px);animation:passL 47s linear infinite;animation-delay:21s}
 .f-plane svg{transform:scaleX(-1)}
-.f-paper{left:0;top:16%;width:clamp(24px,5vw,40px);animation:passGlide 41s linear infinite;animation-delay:31s}
+.f-paper{left:0;top:16%;width:clamp(48px,10vw,80px);animation:passGlide 41s linear infinite;animation-delay:31s}
 @keyframes passR{0%{transform:translate(-140px,0)}12%{transform:translate(30vw,-22px)}24%{transform:translate(64vw,10px)}36%,100%{transform:translate(calc(100vw + 140px),-16px)}}
 @keyframes passL{0%{transform:translate(calc(100vw + 200px),0)}30%,100%{transform:translate(-260px,-34px)}}
 @keyframes riseUp{0%{transform:translate(0,calc(100vh + 110px))}22%{transform:translate(-26px,48vh)}44%,100%{transform:translate(8px,-170px)}}
@@ -327,6 +327,12 @@ body.in-dawn .foreground{opacity:0}
 .pop.popped,body.in-dawn .pop{pointer-events:none}
 .pop-bit{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:6;will-change:transform,opacity}
 .pop-ring{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #F7BE4F;pointer-events:none;z-index:6;will-change:transform,opacity}
+.whizz svg{display:block;width:100%}
+.whizz{filter:drop-shadow(0 7px 6px rgba(47,69,88,.2))}
+.fg .flame{position:absolute;left:50%;top:56%;margin-top:-5%;z-index:1;width:50%;height:auto;transform-origin:0 50%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 3px rgba(255,170,60,.55))}
+.fg .flame path{transform-origin:0 50%;animation:flick .09s ease-in-out infinite alternate}
+.fg .flame .f2{animation-duration:.06s}
+@keyframes flick{from{transform:scale(.9,.88)}to{transform:scale(1.06,1.1)}}
 
 </style>
 </head>
@@ -826,62 +832,153 @@ body.in-dawn .foreground{opacity:0}
   }
 })();
 
-/* Tap to pop: a flying thing bursts when tapped and returns on its next pass */
+/* Tap play, test version:
+   - bird: pops; the rest of the flock triples its speed each time one is popped (3x, then 9x)
+   - balloon: deflates and whizzes round in loops, faster and faster, until it leaves the screen
+   - plane: rocket flames out the back, rocket trail out the back, speed doubles about every eighth of a second until off screen
+   - paper plane: crumples into a ball of paper and drops off the bottom of the screen under gravity
+   Everything returns to normal on its next pass. */
 (function () {
   "use strict";
-  // Each balloon, plane and paper plane is one target; in the flock, every bird is its own target
-  var things = [].slice.call(document.querySelectorAll(".foreground .fg:not(.f-birds), .foreground .f-birds .bird"));
-  if (!things.length || !Element.prototype.animate) return;
+  var fg = document.querySelector(".foreground");
+  if (!fg || !Element.prototype.animate || !Element.prototype.getAnimations) return;
   var COLOURS = ["#F7BE4F", "#6C9CCB", "#FFFFFF", "#F08A4B", "#F4B03A"];
-
+  function flight(el) { return el.getAnimations().filter(function (a) { return a.animationName; })[0]; }   // the CSS flight animation
+  function offScreen(r) { return r.right < -30 || r.left > innerWidth + 30 || r.bottom < -30 || r.top > innerHeight + 30; }
+  function dot(x, y, colour, size) {
+    var d = document.createElement("i"); d.className = "pop-bit"; d.style.background = colour;
+    if (size) { d.style.width = d.style.height = size + "px"; d.style.margin = -size / 2 + "px 0 0 " + -size / 2 + "px"; }
+    document.body.appendChild(d); return d;
+  }
   function burst(x, y) {
-    var ring = document.createElement("i"); ring.className = "pop-ring";
-    ring.style.transform = "translate(" + x + "px," + y + "px)";
-    document.body.appendChild(ring);
-    ring.animate([{ transform: "translate(" + x + "px," + y + "px) scale(.3)", opacity: 0.9 },
-                  { transform: "translate(" + x + "px," + y + "px) scale(1.7)", opacity: 0 }],
+    var ring = document.createElement("i"); ring.className = "pop-ring"; document.body.appendChild(ring);
+    ring.animate([{ transform: "translate(" + x + "px," + y + "px) scale(.3)", opacity: 0.9 }, { transform: "translate(" + x + "px," + y + "px) scale(1.7)", opacity: 0 }],
                  { duration: 380, easing: "ease-out" }).onfinish = function () { ring.remove(); };
-    for (var i = 0; i < 9; i++) {
-      (function (i) {
-        var bit = document.createElement("i"), a = (Math.PI * 2 * i) / 9 + Math.random() * 0.5, d = 34 + Math.random() * 34;
-        bit.className = "pop-bit"; bit.style.background = COLOURS[i % COLOURS.length];
-        document.body.appendChild(bit);
-        bit.animate([{ transform: "translate(" + x + "px," + y + "px) scale(1)", opacity: 1 },
-                     { transform: "translate(" + (x + Math.cos(a) * d) + "px," + (y + Math.sin(a) * d + 14) + "px) scale(.2)", opacity: 0 }],
-                    { duration: 480 + Math.random() * 220, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = function () { bit.remove(); };
-      })(i);
-    }
+    for (var i = 0; i < 9; i++) (function (i) {
+      var a = (Math.PI * 2 * i) / 9 + Math.random() * 0.5, d = 34 + Math.random() * 34, bit = dot(x, y, COLOURS[i % COLOURS.length]);
+      bit.animate([{ transform: "translate(" + x + "px," + y + "px) scale(1)", opacity: 1 },
+                   { transform: "translate(" + (x + Math.cos(a) * d) + "px," + (y + Math.sin(a) * d + 14) + "px) scale(.2)", opacity: 0 }],
+                  { duration: 480 + Math.random() * 220, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = function () { bit.remove(); };
+    })(i);
   }
-
-  function pop(el, x, y) {
-    if (el._hidden) return;
-    burst(x, y);
-    // "scale" and "opacity" run alongside the flight animation without disturbing it
-    el._hidden = el.animate([{ scale: 1, opacity: 1 }, { scale: 1.6, opacity: 0 }], { duration: 240, easing: "ease-out", fill: "forwards" });
-    el.classList.add("popped");
+  function puff(x, y, colour) {                                 // a small fading puff left behind
+    var p = dot(x, y, colour || "#FFFFFF", 7 + Math.random() * 6), dx = (Math.random() - 0.5) * 16, dy = (Math.random() - 0.5) * 16;
+    p.style.opacity = ".9";
+    p.animate([{ transform: "translate(" + x + "px," + y + "px) scale(1)", opacity: 0.85 }, { transform: "translate(" + (x + dx) + "px," + (y + dy) + "px) scale(2.2)", opacity: 0 }],
+              { duration: 520, easing: "ease-out" }).onfinish = function () { p.remove(); };
   }
+  function hide(el) { el._hidden = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1, fill: "forwards" }); el.classList.add("popped"); }
+  function show(el) { if (el._hidden) { el._hidden.cancel(); el._hidden = null; } el.classList.remove("popped"); }
+  function onLap(lap, fn) { lap.addEventListener("animationiteration", function (e) { if (e.target === lap) fn(); }); }
+  function tap(el, fn) { el.classList.add("pop"); el.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); fn(e); }); }
 
-  things.forEach(function (el) {
-    var lap = el.closest(".fg");                           // the element whose flight animation marks a new pass
-    el.classList.add("pop");
-    el.addEventListener("click", function (e) {
-      e.preventDefault(); e.stopPropagation();             // the tap pops this; it does not also press what's underneath
-      var target = el;
-      if (lap !== el) {                                    // birds fly close together: pop the one nearest the finger
-        var best = Infinity;
-        [].forEach.call(lap.querySelectorAll(".pop:not(.popped)"), function (b) {
-          var r = b.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY);
-          if (d < best) { best = d; target = b; }
+  /* ---------- Birds: pop one, the rest triple their speed each time ---------- */
+  var flock = fg.querySelector(".f-birds");
+  if (flock) {
+    var birds = [].slice.call(flock.querySelectorAll(".bird")), rate = 1;
+    var setRate = function (r) {
+      rate = r; var f = flight(flock); if (f) f.updatePlaybackRate(r);
+      birds.forEach(function (b) { b.getAnimations({ subtree: true }).forEach(function (a) { if (a.animationName) a.updatePlaybackRate(r); }); });   // wings beat faster too
+    };
+    birds.forEach(function (b) {
+      tap(b, function (e) {
+        var target = b, best = Infinity;                        // birds fly close together: pop the one nearest the finger
+        birds.forEach(function (o) {
+          if (o._hidden) return;
+          var r = o.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY);
+          if (d < best) { best = d; target = o; }
         });
-      }
-      pop(target, e.clientX, e.clientY);
+        if (target._hidden) return;
+        burst(e.clientX, e.clientY); hide(target); setRate(rate * 3);
+      });
     });
-    // The flight animation starting its next lap is the cue to come back
-    lap.addEventListener("animationiteration", function (e) {
-      if (e.target !== lap || !el._hidden) return;
-      el._hidden.cancel(); el._hidden = null; el.classList.remove("popped");
+    onLap(flock, function () { birds.forEach(show); setRate(1); });
+  }
+
+  /* ---------- Plane: rocket flames, speed doubles about every quarter second until off screen ---------- */
+  // A slim rocket trail: white-hot at the nozzle, fading through yellow and orange to nothing
+  var FLAME = '<svg class="flame" viewBox="0 0 60 12" aria-hidden="true"><defs>' +
+              '<linearGradient id="trail-a" x1="0" x2="1"><stop offset="0" stop-color="#FFB02E"/><stop offset=".45" stop-color="#FF7A1F" stop-opacity=".75"/><stop offset="1" stop-color="#E5301F" stop-opacity="0"/></linearGradient>' +
+              '<linearGradient id="trail-b" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFE98A" stop-opacity=".9"/><stop offset="1" stop-color="#FFC531" stop-opacity="0"/></linearGradient></defs>' +
+              '<path class="f1" d="M0 2.5C16 3 40 5 60 6 40 7 16 9 0 9.5z" fill="url(#trail-a)"/><path class="f2" d="M0 4.2C12 4.5 26 5.5 38 6 26 6.5 12 7.5 0 7.8z" fill="url(#trail-b)"/></svg>';
+  var FIRE = ["#FFFFFF", "#EEF2F6", "#DCE3EA"];                                         // pale exhaust puffs
+  var plane = fg.querySelector(".f-plane");
+  if (plane) {
+    var zooming = false, flame = null;
+    var stop = function () { var f = flight(plane); if (f) f.updatePlaybackRate(1); zooming = false; if (flame) { flame.remove(); flame = null; } };
+    tap(plane, function () {
+      var f = flight(plane); if (!f || zooming) return;
+      zooming = true; var t0 = performance.now(), n = 0;
+      plane.insertAdjacentHTML("afterbegin", FLAME); flame = plane.firstChild;       // behind the plane, at its tail
+      (function step(now) {
+        if (!zooming) return;
+        var r = plane.getBoundingClientRect();
+        if (offScreen(r)) { stop(); return; }
+        var rate = Math.min(120, Math.pow(2, (now - t0) / 125));
+        f.playbackRate = rate;
+        flame.style.transform = "scaleX(" + Math.min(2.2, 0.8 + rate * 0.06) + ")";      // the flame stretches as it speeds up
+        if (++n % 3 === 0) puff(r.left + r.width * (0.95 + Math.random() * 0.35), r.top + r.height * 0.55, FIRE[n % FIRE.length]);   // sparks from the tail
+        requestAnimationFrame(step);
+      })(t0);
     });
-  });
+    onLap(plane, stop);
+  }
+
+  /* ---------- Paper plane: crumples into a ball and falls off the bottom of the screen ---------- */
+  var paper = fg.querySelector(".f-paper");
+  if (paper) {
+    var BALL = '<svg viewBox="0 0 40 40"><path d="M9 6 20 3 31 7 37 17 35 29 26 37 13 36 4 27 3 15z" fill="#fff" stroke="#9DBBD6" stroke-width="1.8" stroke-linejoin="round"/>' +
+               '<path d="M9 6 17 15 20 3M17 15 31 7M17 15 3 15M17 15 22 25 37 17M22 25 35 29M22 25 13 36M22 25 26 37M4 27 22 25" fill="none" stroke="#9DBBD6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+    tap(paper, function () {
+      if (paper._hidden) return;
+      var r = paper.getBoundingClientRect(), size = Math.max(22, r.width * 0.8), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var ball = document.createElement("div");
+      ball.className = "whizz"; ball.innerHTML = BALL;
+      ball.style.cssText = "position:fixed;left:0;top:0;width:" + size + "px;margin:" + -size / 2 + "px 0 0 " + -size / 2 + "px;z-index:6;pointer-events:none;will-change:transform";
+      document.body.appendChild(ball); hide(paper);
+      var vx = 45, vy = -60, spin = 0, last = performance.now(), t0 = last;            // a tiny hop, then gravity takes over
+      (function step(now) {
+        var dt = Math.min(0.04, (now - last) / 1000), t = (now - t0) / 1000; last = now;
+        vy += 5200 * dt; x += vx * dt; y += vy * dt; spin += 9 * dt;
+        var grow = Math.min(1, 0.55 + t / 0.09 * 0.45);                                  // scrunches up in the first instant
+        ball.style.transform = "translate(" + x + "px," + y + "px) rotate(" + spin + "rad) scale(" + grow + ")";
+        if (y > innerHeight + 60 || t > 4) { ball.remove(); return; }
+        requestAnimationFrame(step);
+      })(last);
+    });
+    onLap(paper, function () { show(paper); });
+  }
+
+  /* ---------- Balloon: deflates and whizzes off in loops ---------- */
+  var balloon = fg.querySelector(".f-balloon");
+  if (balloon) {
+    tap(balloon, function () {
+      if (balloon._hidden) return;
+      var r = balloon.getBoundingClientRect(), w = r.width, h = r.height;
+      var ghost = document.createElement("div");
+      ghost.className = "whizz"; ghost.innerHTML = balloon.innerHTML;
+      ghost.style.cssText = "position:fixed;left:0;top:0;width:" + w + "px;margin:" + -h / 2 + "px 0 0 " + -w / 2 + "px;z-index:6;pointer-events:none;will-change:transform";
+      document.body.appendChild(ghost); hide(balloon);
+      var x = r.left + w / 2, y = r.top + h / 2;
+      var dir = -Math.PI / 2 + (Math.random() - 0.5),           // sets off roughly upwards, like a let-go balloon
+          turn = (Math.random() < 0.5 ? -1 : 1) * (5 + Math.random() * 3),   // radians per second: tight loops
+          speed = 170, size = 1, last = performance.now(), t0 = last, n = 0, wob = Math.random() * 6;
+      (function step(now) {
+        var dt = Math.min(0.04, (now - last) / 1000), t = (now - t0) / 1000; last = now;
+        speed *= Math.pow(4.4, dt);                              // keeps accelerating as the air rushes out
+        var ease = Math.max(0, 1 - t / 1.5);                     // loops open out, then it shoots off in a straight line
+        dir += (turn * ease + Math.sin(t * 9 + wob) * 2.2 * ease) * dt;
+        x += Math.cos(dir) * speed * dt; y += Math.sin(dir) * speed * dt;
+        size = Math.max(0.4, size - dt * 0.24);                  // shrinks as it empties
+        var squish = 1 + Math.sin(t * 38) * 0.07;
+        ghost.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (dir + Math.PI / 2) + "rad) scale(" + size * squish + "," + size / squish + ")";
+        if (++n % 2 === 0) puff(x - Math.cos(dir) * h * 0.45 * size, y - Math.sin(dir) * h * 0.45 * size, "#FFFFFF");
+        if (t > 6 || x < -80 || x > innerWidth + 80 || y < -80 || y > innerHeight + 80) { ghost.remove(); return; }
+        requestAnimationFrame(step);
+      })(last);
+    });
+    onLap(balloon, function () { show(balloon); });
+  }
 })();
 
 </script>
