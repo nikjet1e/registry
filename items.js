@@ -251,7 +251,7 @@ window.REGISTRY = {
     },
     {
       id: "nightlight", kind: "Night light", name: "bbluv Stär Music Box and Night Light",
-      approx: 119, mostWanted: false, taken: false,
+      approx: 119, mostWanted: false, taken: true,
       note: "",
       shops: [
         // Listed cheapest first, by the prices seen on 28 Dec 2026 (prices are not shown on the site).
