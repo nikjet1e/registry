@@ -180,6 +180,11 @@ body.past-dawn .stage *{animation-play-state:paused!important}
 .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;overflow:hidden;contain:layout paint;
   --sun-size:clamp(150px,36vmin,270px);background:linear-gradient(#CFE6F6 0%,#EAF4F8 36%,#FDFBF3 74%)}
 .sky-dusk,.sky-mid{position:absolute;inset:0;z-index:0;pointer-events:none;will-change:opacity;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .stage:not(.lit) > :not(.sky-dusk):not(.stars):not(.hills):not(.lip){visibility:hidden}
+  .stage:not(.lit) > .sky-dusk,.stage:not(.lit) > .stars{opacity:1}
+  .stage:not(.lit) > .hills.day{opacity:0}
+}
 .sky-dusk{background:linear-gradient(#1D2150 0%,#463C76 36%,#A85C88 64%,#EE9468 84%,#FFC48A 100%)}
 .sky-mid{background:linear-gradient(#A9CFEE 0%,#FFE6BF 46%,#FFCDA0 80%,#FFBE90 100%)}
 .stars{position:absolute;inset:0 0 42% 0;z-index:1;opacity:0;will-change:opacity}
@@ -250,6 +255,7 @@ footer{position:relative;padding-block:40px 0!important;overflow:hidden}
 .card,.note,.group{background:var(--paper)}
 .bar{background:rgba(236,245,251,.97);border-bottom-color:#D5E4F0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .multi{transition:opacity .4s ease,transform .4s ease}
+body:not(.scene-ready) .multi{opacity:0;pointer-events:none}
 body.in-dawn .multi{opacity:0;transform:translateY(20px);pointer-events:none}
 
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -305,7 +311,7 @@ main{overflow-x:clip}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.card::before,.card::after,.note::before{animation:none!important}}
 
-/* Things that fly over the cards now and then. Each comes round on its own clock, so one or two are on screen at a time. */
+/* Things that fly over the cards now and then. Each comes round on its own clock: all five show up within the first 20 seconds, then about two are on screen at a time. */
 .foreground{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;transition:opacity .6s ease}
 body.in-dawn .foreground{opacity:0}
 .fg{position:absolute;will-change:transform}
@@ -313,30 +319,30 @@ body.in-dawn .foreground{opacity:0}
 /* While each one waits for its first pass it must sit at its off-screen starting point, not at the screen edge */
 .foreground .fg{animation-fill-mode:backwards}
 .fg svg{display:block;width:100%}
-.f-birds{left:0;top:30%;width:80px;height:40px;animation:passR 42s linear infinite;animation-delay:4s}
+.f-birds{left:0;top:30%;width:80px;height:40px;animation:passR 34s linear infinite;animation-delay:.5s}
 .f-birds .bird{position:absolute}
-.f-plane{left:0;top:58%;width:clamp(84px,18vw,150px);animation:passL 54s linear infinite;animation-delay:18s}
+.f-plane{left:0;top:58%;width:clamp(84px,18vw,150px);animation:passL 40s linear infinite;animation-delay:5s}
 .f-plane svg{transform:scaleX(-1)}
-.f-paper{left:0;top:16%;width:clamp(48px,10vw,80px);animation:passGlide 50s linear infinite;animation-delay:36s}
+.f-paper{left:0;top:16%;width:clamp(48px,10vw,80px);animation:passGlide 37s linear infinite;animation-delay:14s}
 /* Hot air balloon, with a small burner flame under the envelope */
-.f-balloon{left:76%;top:0;width:clamp(44px,10vw,64px);animation:riseUp 60s linear infinite;animation-delay:26s}
+.f-balloon{left:76%;top:0;width:clamp(44px,10vw,64px);animation:riseUp 50s linear infinite;animation-delay:19s}
 .f-balloon .sway{position:relative;animation:floaty 5s ease-in-out infinite}
 .f-balloon .burner{position:absolute;left:50%;bottom:19%;width:13%;margin-left:-6.5%;overflow:visible;transform-origin:50% 100%;transition:transform .26s cubic-bezier(.3,1.5,.5,1)}
 .f-balloon .burner path{transform-box:fill-box;transform-origin:50% 100%;animation:flick .13s ease-in-out infinite alternate}
 .f-balloon .burner .b2{animation-duration:.09s}
 /* A pair of party balloons on strings */
-.f-pair{left:14%;top:0;width:110px;height:128px;animation:riseP 60s linear infinite;animation-delay:9s}
+.f-pair{left:14%;top:0;width:110px;height:128px;animation:riseP 46s linear infinite;animation-delay:9s}
 .f-pair .sway{position:absolute;inset:0;animation:floaty 6s ease-in-out infinite}
 .f-pair .pb{position:absolute;left:35px;bottom:0;width:40px;transform-origin:50% 100%;transition:transform .5s ease}
 .f-pair .pb.l{transform:rotate(-15deg);color:var(--pa,#F7BE4F)}
 .f-pair .pb.r{transform:rotate(13deg) scale(.92);color:var(--pb,#6C9CCB)}
 .f-pair .pb.solo{transform:rotate(0deg)}
 .f-pair .hit{position:absolute;left:0;top:0;width:100%;height:38%}
-@keyframes passR{0%{transform:translate(-140px,0)}11%{transform:translate(30vw,-22px)}23%{transform:translate(64vw,10px)}34%,100%{transform:translate(calc(100vw + 140px),-16px)}}
-@keyframes passL{0%{transform:translate(calc(100vw + 200px),0)}27%,100%{transform:translate(-260px,-34px)}}
-@keyframes riseUp{0%{transform:translate(0,calc(100vh + 20px))}18%{transform:translate(-26px,calc(50vh - 80px))}36%,100%{transform:translate(8px,-180px)}}
-@keyframes passGlide{0%{transform:translate(-140px,30px) rotate(-8deg)}10%{transform:translate(32vw,-10px) rotate(8deg)}19%{transform:translate(66vw,36px) rotate(-10deg)}29%,100%{transform:translate(calc(100vw + 90px),0) rotate(4deg)}}
-@keyframes riseP{0%{transform:translate(0,calc(100vh + 20px))}16%{transform:translate(-18px,calc(50vh - 70px))}32%,100%{transform:translate(10px,-160px)}}
+@keyframes passR{0%{transform:translate(-140px,0)}14%{transform:translate(30vw,-22px)}28%{transform:translate(64vw,10px)}42%,100%{transform:translate(calc(100vw + 140px),-16px)}}
+@keyframes passL{0%{transform:translate(calc(100vw + 200px),0)}36%,100%{transform:translate(-260px,-34px)}}
+@keyframes riseUp{0%{transform:translate(0,calc(100vh + 20px))}21.5%{transform:translate(-26px,calc(50vh - 80px))}43%,100%{transform:translate(8px,-180px)}}
+@keyframes passGlide{0%{transform:translate(-140px,30px) rotate(-8deg)}13%{transform:translate(32vw,-10px) rotate(8deg)}26%{transform:translate(66vw,36px) rotate(-10deg)}39%,100%{transform:translate(calc(100vw + 90px),0) rotate(4deg)}}
+@keyframes riseP{0%{transform:translate(0,calc(100vh + 20px))}21%{transform:translate(-18px,calc(50vh - 70px))}42%,100%{transform:translate(10px,-160px)}}
 @media (prefers-reduced-motion:reduce){.foreground{display:none}}
 
 /* ===== Tap to pop: the things flying over the cards can be tapped away, and come back on their next pass ===== */
@@ -862,6 +868,7 @@ body.in-dawn .foreground{opacity:0}
     requestAnimationFrame(intro);
   }
   read();
+  stage.classList.add("lit"); document.body.classList.add("scene-ready");          // the scene is set: show it (until now only the night sky was visible)
 
   // Reveal blocks as they scroll into view
   if (!reduce && "IntersectionObserver" in window) {
