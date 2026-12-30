@@ -166,6 +166,20 @@ window.REGISTRY = {
       ]
     },
     {
+      id: "nuna-base-curv", kind: "Car seat base", name: "Nuna BASE curv (360° rotating, slides out)",
+      approx: 1399, mostWanted: false, taken: false,
+      note: "",
+      shops: [
+        // All four shops were RM1,399 and in stock on 30 Dec 2026 (prices are not shown on the site).
+        { name: "Supreme Global", url: "https://supremeglobal.com.my/products/base-curv" },                                     // Nuna's distributor in Malaysia
+        { name: "Brother Bear",   url: "https://www.brotherbear.com.my/product/nuna-base-curv-360-rotation--brotherbear" },     // was RM1,609
+        { name: "Happikiddo",     url: "https://www.happikiddo.com/collections/nuna/products/nuna-base-curv-isofix" },
+        { name: "Baby & Co",      url: "https://www.babyandcomalaysia.com.my/products/nuna-base-curv" },
+        { name: "Search Shopee",  url: "https://shopee.com.my/search?keyword=nuna%20base%20curv" },
+        { name: "Search Lazada",  url: "https://www.lazada.com.my/catalog/?q=nuna%20base%20curv" }
+      ]
+    },
+    {
       id: "monitor", kind: "Video monitor", name: "eufy Baby Monitor E21",
       approx: 999, mostWanted: false, taken: true,
       note: "Often sold out, so try the two searches first.",

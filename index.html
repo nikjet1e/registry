@@ -311,38 +311,42 @@ main{overflow-x:clip}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.card::before,.card::after,.note::before{animation:none!important}}
 
-/* Things that fly over the cards now and then. Each comes round on its own clock: all five show up within the first 12 seconds, then two or three are on screen at a time. */
+/* Things that fly over the cards. Each rule with .fly is one pass across the screen; the script ("Flight schedule") decides which one goes next and when. */
 .foreground{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;transition:opacity .6s ease}
 body.in-dawn .foreground{opacity:0}
-.fg{position:absolute;will-change:transform}
+.fg{position:absolute;will-change:transform;visibility:hidden}
+.fg.fly{visibility:visible}
 .f-balloon,.f-plane,.f-paper,.f-pair{filter:drop-shadow(0 7px 6px rgba(47,69,88,.2))}
-/* While each one waits for its first pass it must sit at its off-screen starting point, not at the screen edge */
-.foreground .fg{animation-fill-mode:backwards}
 .fg svg{display:block;width:100%}
-.f-birds{left:0;top:30%;width:80px;height:40px;animation:passR 23.8s linear infinite;animation-delay:.3s}
+.f-birds{left:0;top:30%;width:80px;height:40px}
+.f-birds.fly{animation:passR 14.3s linear 1 both}
 .f-birds .bird{position:absolute}
-.f-plane{left:0;top:58%;width:clamp(84px,18vw,150px);animation:passL 28s linear infinite;animation-delay:1.5s}
+.f-plane{left:0;top:58%;width:clamp(84px,18vw,150px)}
+.f-plane.fly{animation:passL 14.4s linear 1 both}
 .f-plane svg{transform:scaleX(-1)}
-.f-paper{left:0;top:16%;width:clamp(48px,10vw,80px);animation:passGlide 25.9s linear infinite;animation-delay:7s}
+.f-paper{left:0;top:16%;width:clamp(48px,10vw,80px)}
+.f-paper.fly{animation:passGlide 14.4s linear 1 both}
 /* Hot air balloon, with a small burner flame under the envelope */
-.f-balloon{left:76%;top:0;width:clamp(44px,10vw,64px);animation:riseUp 35s linear infinite;animation-delay:9.5s}
+.f-balloon{left:76%;top:0;width:clamp(44px,10vw,64px)}
+.f-balloon.fly{animation:riseUp 21.5s linear 1 both}
 .f-balloon .sway{position:relative;animation:floaty 5s ease-in-out infinite}
 .f-balloon .burner{position:absolute;left:50%;bottom:19%;width:13%;margin-left:-6.5%;overflow:visible;transform-origin:50% 100%;transition:transform .26s cubic-bezier(.3,1.5,.5,1)}
 .f-balloon .burner path{transform-box:fill-box;transform-origin:50% 100%;animation:flick .13s ease-in-out infinite alternate}
 .f-balloon .burner .b2{animation-duration:.09s}
 /* A pair of party balloons on strings */
-.f-pair{left:14%;top:0;width:110px;height:128px;animation:riseP 32.2s linear infinite;animation-delay:4.5s}
+.f-pair{left:14%;top:0;width:110px;height:128px}
+.f-pair.fly{animation:riseP 19.3s linear 1 both}
 .f-pair .sway{position:absolute;inset:0;animation:floaty 6s ease-in-out infinite}
 .f-pair .pb{position:absolute;left:35px;bottom:0;width:40px;transform-origin:50% 100%;transition:transform .5s ease}
 .f-pair .pb.l{transform:rotate(-15deg);color:var(--pa,#F7BE4F)}
 .f-pair .pb.r{transform:rotate(13deg) scale(.92);color:var(--pb,#6C9CCB)}
 .f-pair .pb.solo{transform:rotate(0deg)}
 .f-pair .hit{position:absolute;left:0;top:0;width:100%;height:38%}
-@keyframes passR{0%{transform:translate(-140px,0)}20%{transform:translate(30vw,-22px)}40%{transform:translate(64vw,10px)}60%,100%{transform:translate(calc(100vw + 140px),-16px)}}
-@keyframes passL{0%{transform:translate(calc(100vw + 200px),0)}51.4%,100%{transform:translate(-260px,-34px)}}
-@keyframes riseUp{0%{transform:translate(0,calc(100vh + 20px))}30.7%{transform:translate(-26px,calc(50vh - 80px))}61.4%,100%{transform:translate(8px,-180px)}}
-@keyframes passGlide{0%{transform:translate(-140px,30px) rotate(-8deg)}18.6%{transform:translate(32vw,-10px) rotate(8deg)}37.1%{transform:translate(66vw,36px) rotate(-10deg)}55.7%,100%{transform:translate(calc(100vw + 90px),0) rotate(4deg)}}
-@keyframes riseP{0%{transform:translate(0,calc(100vh + 20px))}30%{transform:translate(-18px,calc(50vh - 70px))}60%,100%{transform:translate(10px,-160px)}}
+@keyframes passR{0%{transform:translate(-140px,0)}33.3%{transform:translate(30vw,-22px)}66.7%{transform:translate(64vw,10px)}100%{transform:translate(calc(100vw + 140px),-16px)}}
+@keyframes passL{0%{transform:translate(calc(100vw + 200px),0)}100%{transform:translate(-260px,-34px)}}
+@keyframes riseUp{0%{transform:translate(0,calc(100vh + 20px))}50%{transform:translate(-26px,calc(50vh - 80px))}100%{transform:translate(8px,-180px)}}
+@keyframes passGlide{0%{transform:translate(-140px,30px) rotate(-8deg)}33.4%{transform:translate(32vw,-10px) rotate(8deg)}66.6%{transform:translate(66vw,36px) rotate(-10deg)}100%{transform:translate(calc(100vw + 90px),0) rotate(4deg)}}
+@keyframes riseP{0%{transform:translate(0,calc(100vh + 20px))}50%{transform:translate(-18px,calc(50vh - 70px))}100%{transform:translate(10px,-160px)}}
 @media (prefers-reduced-motion:reduce){.foreground{display:none}}
 
 /* ===== Tap to pop: the things flying over the cards can be tapped away, and come back on their next pass ===== */
@@ -888,7 +892,7 @@ body.in-dawn .foreground{opacity:0}
    - party balloons: a tapped one deflates and whizzes round in loops until it leaves the screen; the one left behind rises faster
    - plane: rocket trail out the back, speed doubles about every eighth of a second until off screen
    - paper plane: crumples into a ball of paper and drops off the bottom of the screen under gravity
-   Everything returns to normal on its next pass. */
+   Everything returns to normal on its next pass. The passes themselves are started by "Flight schedule" below. */
 (function () {
   "use strict";
   var fg = document.querySelector(".foreground");
@@ -921,7 +925,7 @@ body.in-dawn .foreground{opacity:0}
   }
   function hide(el) { el._hidden = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1, fill: "forwards" }); el.classList.add("popped"); }
   function show(el) { if (el._hidden) { el._hidden.cancel(); el._hidden = null; } el.classList.remove("popped"); }
-  function onLap(lap, fn) { lap.addEventListener("animationiteration", function (e) { if (e.target === lap) fn(); }); }
+  function onLap(lap, fn) { lap.addEventListener("animationend", function (e) { if (e.target === lap) fn(); }); }   // runs when a pass across the screen ends
   function tap(el, fn) { el.classList.add("pop"); el.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); fn(e); }); }
 
   /* ---------- Birds: pop one, the rest triple their speed each time ---------- */
@@ -1071,6 +1075,41 @@ body.in-dawn .foreground{opacity:0}
       pair.style.left = SPOTS[lapNo % SPOTS.length];
     });
   }
+})();
+
+/* Flight schedule: which thing flies over the cards next, and when.
+   - Opening: all five take off one after another, spread over the first 15 seconds in the list.
+   - After that, one takes off every 12, 16, 20 or 24 seconds (picked at random each time).
+   - Rounds: the five are shuffled, each flies once, then they are shuffled again, so nothing is left out and nothing flies twice in a row.
+   The clock only runs while the list is on screen, not behind the sunrise header or in a background tab. */
+(function () {
+  "use strict";
+  var fg = document.querySelector(".foreground");
+  if (!fg || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var all = [].slice.call(fg.querySelectorAll(".fg")); if (!all.length) return;
+  var TEST = !!window.FLY_TEST;                                  // the test page runs everything faster
+  var GAPS = TEST ? [3, 4, 5, 6] : [12, 16, 20, 24], OPENING = TEST ? 6 : 15, FIRST = 0.3;
+  var bag = [], last = null, clock = 0, due = FIRST, opening = all.length, then = performance.now();
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
+  function next() {
+    if (!bag.length) {                                            // a new round: all five again, in a new order
+      bag = shuffle(all.slice());
+      if (bag.length > 1 && bag[bag.length - 1] === last) bag.unshift(bag.pop());   // never the same one twice in a row
+    }
+    return bag.pop();
+  }
+  all.forEach(function (el) { el.addEventListener("animationend", function (e) { if (e.target === el) el.classList.remove("fly"); }); });   // landed: wait off screen
+  setInterval(function () {
+    var now = performance.now(), dt = Math.min(0.5, (now - then) / 1000); then = now;
+    if (document.hidden || document.body.classList.contains("in-dawn")) return;
+    clock += dt;
+    if (clock < due) return;
+    var el = next();
+    if (el.classList.contains("fly")) { bag.push(el); due += 1; return; }   // still in the air: try again in a second
+    el.classList.add("fly"); last = el;
+    if (opening > 1) { opening--; due += (OPENING - FIRST) / (all.length - 1); }
+    else { opening = 0; due += GAPS[Math.floor(Math.random() * GAPS.length)]; }
+  }, 100);
 })();
 
 </script>
