@@ -278,7 +278,7 @@ window.REGISTRY = {
     },
     {
       id: "changingmat", kind: "Changing mat", name: "Mamas & Papas Changing Mat Essential (Jungle Alphabet)",
-      approx: 109, mostWanted: false, taken: false,
+      approx: 109, mostWanted: false, taken: true,
       note: "1st choice: Jungle Alphabet (pictured)\n2nd choice: Safari Adventure\n3rd choice: Seal Friends",
       shops: [
         { name: "Mothercare",    url: "https://www.mothercare.com.my/products/mamas-papas-changing-mat-essential" },   // RM109 on 28 Dec; three prints sold out, Safari Adventure and one other in stock
